@@ -1,0 +1,447 @@
+{
+  "nota": "Arquivos brutos de referencia; nao executar SQL sem isolamento. Verificar licencas.",
+  "fontes": [
+    {
+      "fonte": "01-evergreen",
+      "repositorio": "https://github.com/evergreen-library-system/Evergreen",
+      "arquivos": [
+        {
+          "arquivo": "01-evergreen/Open-ILS/src/sql/Pg/950.data.seed-values.sql",
+          "bytes": 1418033,
+          "sha256": "c63030788568c0588260f3196a9ab249096f90b1b7bb635ea4d70b4361f1a203",
+          "url": "https://raw.githubusercontent.com/evergreen-library-system/Evergreen/main/Open-ILS/src/sql/Pg/950.data.seed-values.sql"
+        },
+        {
+          "arquivo": "01-evergreen/Open-ILS/src/sql/Pg/upgrade/0311.data.query-seed-datatypes.sql",
+          "bytes": 2631,
+          "sha256": "f594c72042db0ed7d7450d34b46b01325a45734f5af326f1291df5b520fa8698",
+          "url": "https://raw.githubusercontent.com/evergreen-library-system/Evergreen/main/Open-ILS/src/sql/Pg/upgrade/0311.data.query-seed-datatypes.sql"
+        },
+        {
+          "arquivo": "01-evergreen/Open-ILS/src/sql/Pg/upgrade/0895.data.ff_COM_SER_seed_data.sql",
+          "bytes": 1214,
+          "sha256": "146c4df552a439b45b94a46a25f2930ce62c13b2c2aa86e128e5641bfa73c0f5",
+          "url": "https://raw.githubusercontent.com/evergreen-library-system/Evergreen/main/Open-ILS/src/sql/Pg/upgrade/0895.data.ff_COM_SER_seed_data.sql"
+        },
+        {
+          "arquivo": "01-evergreen/Open-ILS/src/sql/Pg/upgrade/0995.data.popularity-badge-seed-data.sql",
+          "bytes": 564,
+          "sha256": "735d4d860ffa8e32cd8ad168e0bad50499fceab4cd647fec94945c1004b0a433",
+          "url": "https://raw.githubusercontent.com/evergreen-library-system/Evergreen/main/Open-ILS/src/sql/Pg/upgrade/0995.data.popularity-badge-seed-data.sql"
+        },
+        {
+          "arquivo": "01-evergreen/Open-ILS/src/sql/Pg/upgrade/1100.data.display-field-seed-data.sql",
+          "bytes": 10926,
+          "sha256": "2e7375eb4749b4462c07de4e581eeac9d13b38b3a3d7b45274c54b5639afcde8",
+          "url": "https://raw.githubusercontent.com/evergreen-library-system/Evergreen/main/Open-ILS/src/sql/Pg/upgrade/1100.data.display-field-seed-data.sql"
+        },
+        {
+          "arquivo": "01-evergreen/Open-ILS/src/sql/Pg/upgrade/1158.data.fix-typo-in-seed-data.sql",
+          "bytes": 264,
+          "sha256": "bb8a93b99a0975763fd20c53e1d4b5c1568b423d8387fc8b0223aa154112e00a",
+          "url": "https://raw.githubusercontent.com/evergreen-library-system/Evergreen/main/Open-ILS/src/sql/Pg/upgrade/1158.data.fix-typo-in-seed-data.sql"
+        }
+      ],
+      "avisos": [
+        "Concerto Enhanced e carregado durante instalacao; arquivos SQL encontrados nao equivalem a dump completo."
+      ]
+    },
+    {
+      "fonte": "02-folio",
+      "repositorio": "https://github.com/folio-org/inventory-sample-data",
+      "arquivos": [
+        {
+          "arquivo": "02-folio/datasets/5kItems/circulate.tsv",
+          "bytes": 662658,
+          "sha256": "b82f3d85e71d5db72aa703afd0023d5ce33ed5e5b73b40bed8d728bb2bc4f330",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/circulate.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/5kItems/instances.tsv",
+          "bytes": 23769446,
+          "sha256": "5801fb56644f20454f9be2f862ba88885d9b436d7db4567d4531623137e82926",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/instances.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/5kItems/logins.tsv",
+          "bytes": 230,
+          "sha256": "00b25dbc1f088afdf1e74bdc0116bb52c92b13eae73a439fe502fdd9d8e241cd",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/logins.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/5kItems/names.tsv",
+          "bytes": 85897,
+          "sha256": "bccc9fd8d16435de99d08656c92feca8aef3abb26fc9d15a05985c1cae0e5b83",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/names.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/5kItems/notes.tsv",
+          "bytes": 76263,
+          "sha256": "56bd48b277a9f03ddc811161537c7c4feeb41183db07f3d925facce03a986130",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/notes.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/5kItems/notifications.tsv",
+          "bytes": 208921,
+          "sha256": "da9930a68fe263e1d2253e1c45abf8229746252394a6580d795dd167606ca972",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/notifications.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/5kItems/perms.tsv",
+          "bytes": 157950,
+          "sha256": "d767629b9bc81f1e3f00ad16597f78c1fc2d863762cd6e8181900b337234e77a",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/perms.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/5kItems/recordholdings.tsv",
+          "bytes": 13984872,
+          "sha256": "f6e67bfc153686f63b1a83450a7b26ed94b8bb5f1b7df1d5f07954d5d975504f",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/recordholdings.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/5kItems/requests.tsv",
+          "bytes": 11928,
+          "sha256": "2cd6efeefbb8c43dacfa9427d5497a4058f67393c032d75d8acb0af69c370e20",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/requests.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/addressTypes.tsv",
+          "bytes": 538,
+          "sha256": "b28227d03f92c89fdd6f6afe9b2f19751986d4a70af4fcc10ef74d31d6f8277e",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/addressTypes.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/classificationTypes.tsv",
+          "bytes": 852,
+          "sha256": "8eb91f6e3efc50dd4690c1c55d650d1069ee10c0755079e6d3bb92888cb7f1d8",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/classificationTypes.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/contributorNameTypes.tsv",
+          "bytes": 321,
+          "sha256": "1c2685a6d5af21c425d791afeab8bd40100d639586c80d89b92f58cb0e8b1621",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/contributorNameTypes.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/groups.tsv",
+          "bytes": 2082,
+          "sha256": "dcd9df77842f9cf0148db15f89c6de7baa09419c004081ae7ff830c349ec54af",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/groups.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/identifierTypes.tsv",
+          "bytes": 1608,
+          "sha256": "a0c7fa21a0454499a90bfaebdbbe1dce450e0f24e3a1dc20bf17e481726f3f40",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/identifierTypes.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/instanceFormats.tsv",
+          "bytes": 1594,
+          "sha256": "112fb43d462201a99e1fe4822ca8a905020f05e22df7b3f8911cd055d6b48ff8",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/instanceFormats.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/instanceTypes.tsv",
+          "bytes": 1860,
+          "sha256": "f28c732861586ab9e4ad1a28bfe243915fdfdf56d7e08bdd36a113fd926766c5",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/instanceTypes.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/loanPolicy.tsv",
+          "bytes": 594,
+          "sha256": "d40b78ff562405242592b4879b554e492d66962377f64fc6502dd96eea119f69",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/loanPolicy.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/loanRules.tsv",
+          "bytes": 196,
+          "sha256": "7ee28a406cf499a36c2068e24809aa6453c5ca2023993c42691d815ecb9793da",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/loanRules.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/loanTypes.tsv",
+          "bytes": 420,
+          "sha256": "4a63432126a4dcd25a60be1355ba118766aae71718f0a74973896c7b9f1152f8",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/loanTypes.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/locCampuses.tsv",
+          "bytes": 170,
+          "sha256": "3e967bd76c48b62fdcf1f5b7b2729c313ebdf72bcce66d38e902ec08a4c90516",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/locCampuses.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/locInstitutions.tsv",
+          "bytes": 127,
+          "sha256": "3222415855f7bb4d397b2b24a44bc0b99f9d906f8e2962486601fe953ef8a74d",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/locInstitutions.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/locLibraries.tsv",
+          "bytes": 173,
+          "sha256": "bd8b9fd8c5f8374b52552deecbdabdac55029a4b821eea0589f05fbceaf34c00",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/locLibraries.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/locations.tsv",
+          "bytes": 1493,
+          "sha256": "1d9758979a78786f2a33612c74f9ad8ce24cb6b73198a531565d317e52288184",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/locations.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/common/materials.tsv",
+          "bytes": 824,
+          "sha256": "65d2c124e2475cc5b7a965832150fa13296061cdf8b448cba4ec863b3a43e9f3",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/common/materials.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/circulate.tsv",
+          "bytes": 500,
+          "sha256": "1512d1ad21a1afa52440b7d3e140f36d54588562495ac15ef9ce737d0941a3ec",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/circulate.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/instances.tsv",
+          "bytes": 115610,
+          "sha256": "f97d733e2c18e04c8c68d1d043c03effb7d5ec2379f18ff98f8753873eeda791",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/instances.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/items.tsv",
+          "bytes": 460749,
+          "sha256": "27d1df0651f81e596723f9ba932b4571ba653093b3e958564ada1971fa9e7eae",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/items.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/locCampuses.tsv",
+          "bytes": 179,
+          "sha256": "b0a923a6024102213df5b4e550f184c2c6b046a957ba5587e6dce0042df3d7bb",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/locCampuses.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/locInstitutions.tsv",
+          "bytes": 122,
+          "sha256": "3a5d5a3463f0abb8b64d70bfde5f038a0baac0227d54646dc22c4fd4625d2ba7",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/locInstitutions.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/locLibNameCode.tsv",
+          "bytes": 377,
+          "sha256": "46745805aaae71935a5f5c78c65f0a4f44a3b000097a9093c4f29f7e71788ac3",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/locLibNameCode.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/locLibraries.tsv",
+          "bytes": 2934,
+          "sha256": "dba81647718793a5d2900d1685aca8dc748ee2dd3487239326cf4883cd637b9d",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/locLibraries.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/locNameCode.tsv",
+          "bytes": 109,
+          "sha256": "9b3db4738fe7867328a35decfc0d5c16527054c81cdc47f82aaafeb6df30d0f1",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/locNameCode.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/locations.tsv",
+          "bytes": 8108,
+          "sha256": "b4c6c5432a1391102ccef3397e76d2f0a845963d88087ea027c013e6cddc1eae",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/locations.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/logins.tsv",
+          "bytes": 205,
+          "sha256": "2e467489506a153b274a7859206c4468be4bb6055d19a70c6fee90666bd6ce89",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/logins.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/names.tsv",
+          "bytes": 99427,
+          "sha256": "2021cf307270e75d3670a4d82ee236486bc7c85e07ac8b1082bf6e4113942e79",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/names.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/notes.tsv",
+          "bytes": 71303,
+          "sha256": "9465c980dd603fb0cdab3b49798644bec1b69d88baad8cdebb4169b23bc264ce",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/notes.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/notifications.tsv",
+          "bytes": 264660,
+          "sha256": "8a967fbcf1c7091f6e3bfe92f3757319c9d34740880138524910570c146f952f",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/notifications.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/perms.tsv",
+          "bytes": 156933,
+          "sha256": "80d8d1ead9e2fc66093763faae6fdae52f8c8d54fcd7711ada847831401f0d65",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/perms.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/recordholdings.tsv",
+          "bytes": 28462,
+          "sha256": "08721fd45911e9c8de5292dee2cb81fb02fc0523be35510d458472bfa197d030",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/recordholdings.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/cornell/requests.tsv",
+          "bytes": 623,
+          "sha256": "d37fc597d2f5887796952c85e6dbb3f5457b2a2cb0da94928620335c06ec0546",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/requests.tsv"
+        },
+        {
+          "arquivo": "02-folio/datasets/variety/variety.tsv",
+          "bytes": 51691,
+          "sha256": "8aa57d146d8df6775430a61e7a13d2cbf5b9576e939a706508f41fd911e412f3",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/variety/variety.tsv"
+        },
+        {
+          "arquivo": "02-folio/source_data/cornell/FolioExemplars_bibs.mrc",
+          "bytes": 207104,
+          "sha256": "004800b84c17ec957e7557e017981b7b806d55406e867a28c23a8757f2b69be2",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/source_data/cornell/FolioExemplars_bibs.mrc"
+        },
+        {
+          "arquivo": "02-folio/source_data/cornell/FolioExemplars_mfhds.mrc",
+          "bytes": 52790,
+          "sha256": "389b354fc073ba2d2d22c7e01070eba266d1ad4ceef416ba1ddcd97aee4edccf",
+          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/source_data/cornell/FolioExemplars_mfhds.mrc"
+        }
+      ],
+      "avisos": [
+        "Limite de tamanho atingido; parte dos arquivos foi ignorada.",
+        "Limite de tamanho atingido; parte dos arquivos foi ignorada.",
+        "Repositorio antigo arquivado: dados historicos de amostra; nao executar instaladores."
+      ]
+    },
+    {
+      "fonte": "03-slims",
+      "repositorio": "https://github.com/slims/slims9_bulian",
+      "arquivos": [
+        {
+          "arquivo": "03-slims/install/sampledata.sql",
+          "bytes": 14691,
+          "sha256": "2c8058db221961a8f1a4359bc028b0451b881ba2589b126d8f92f8cd46586370",
+          "url": "https://raw.githubusercontent.com/slims/slims9_bulian/master/install/sampledata.sql"
+        },
+        {
+          "arquivo": "03-slims/install/senayan.sql",
+          "bytes": 112273,
+          "sha256": "d066ad83a8e2f5e489aa260d6754179ba588e6420746f6d61063a7e287b61abf",
+          "url": "https://raw.githubusercontent.com/slims/slims9_bulian/master/install/senayan.sql"
+        }
+      ],
+      "avisos": []
+    },
+    {
+      "fonte": "04-openbiblio",
+      "repositorio": "https://github.com/openbiblio/sample_data_1.0",
+      "arquivos": [
+        {
+          "arquivo": "04-openbiblio/biblio.sql",
+          "bytes": 2836,
+          "sha256": "c7dfee6f547e53817bfebfcf4e23877e1983598c3ef216a00ea9a0b756b8f234",
+          "url": "https://raw.githubusercontent.com/openbiblio/sample_data_1.0/master/biblio.sql"
+        },
+        {
+          "arquivo": "04-openbiblio/biblio_copy.sql",
+          "bytes": 10602,
+          "sha256": "bafcc0a7dfecc9521c41b211eadc7b049a457e415030cb6013f396dd52449998",
+          "url": "https://raw.githubusercontent.com/openbiblio/sample_data_1.0/master/biblio_copy.sql"
+        },
+        {
+          "arquivo": "04-openbiblio/biblio_field.sql",
+          "bytes": 67536,
+          "sha256": "7b9f81b90bf542c466d4756769172ad9ee3ab7f75f764ff5b73d28e304badcec",
+          "url": "https://raw.githubusercontent.com/openbiblio/sample_data_1.0/master/biblio_field.sql"
+        },
+        {
+          "arquivo": "04-openbiblio/biblio_status_hist.sql",
+          "bytes": 9239,
+          "sha256": "6d62a91dc3f9cc37df92f2b976bdd5069491834c5d58c402603c74f287531afc",
+          "url": "https://raw.githubusercontent.com/openbiblio/sample_data_1.0/master/biblio_status_hist.sql"
+        },
+        {
+          "arquivo": "04-openbiblio/biblio_subfield.sql",
+          "bytes": 197086,
+          "sha256": "0e6147917d7be6ce8d89e85160acc32e4b70629c478c964c6869ba7c0651fddb",
+          "url": "https://raw.githubusercontent.com/openbiblio/sample_data_1.0/master/biblio_subfield.sql"
+        },
+        {
+          "arquivo": "04-openbiblio/member.sql",
+          "bytes": 18612,
+          "sha256": "1725824c45c96443d7d8bf45811f1dae2368a1ca2a190670eb1972edd28519a8",
+          "url": "https://raw.githubusercontent.com/openbiblio/sample_data_1.0/master/member.sql"
+        },
+        {
+          "arquivo": "04-openbiblio/open_hours.sql",
+          "bytes": 322,
+          "sha256": "1e2fa926ddcc5f2c36942044f2452e74be2417ae2e5a248d5d1331f4df33afa1",
+          "url": "https://raw.githubusercontent.com/openbiblio/sample_data_1.0/master/open_hours.sql"
+        }
+      ],
+      "avisos": []
+    },
+    {
+      "fonte": "05-biblivre",
+      "repositorio": "https://github.com/Biblivre/Biblivre-5",
+      "arquivos": [
+        {
+          "arquivo": "05-biblivre/sql/biblivre4.sql",
+          "bytes": 2942816,
+          "sha256": "06112846b472ccf540c3a1a2fefaaeda5bed2cbf2dab389cbd4ce5218ca7576f",
+          "url": "https://raw.githubusercontent.com/Biblivre/Biblivre-5/master/sql/biblivre4.sql"
+        }
+      ],
+      "avisos": [
+        "SQL de inicializacao/esquema; nao e backup de biblioteca populada."
+      ]
+    },
+    {
+      "fonte": "06-pmb",
+      "repositorio": "https://github.com/LFIKyoto/pmb",
+      "arquivos": [
+        {
+          "arquivo": "06-pmb/tables/en/minimum.sql",
+          "bytes": 302361,
+          "sha256": "804414b270d13efd1977c2e7cb130882fcb6abe25a0a8cd41a243b7091bb5adb",
+          "url": "https://raw.githubusercontent.com/LFIKyoto/pmb/master/tables/en/minimum.sql"
+        }
+      ],
+      "avisos": [
+        "GitHub retornou arvore truncada: selecao incompleta; verificar manualmente.",
+        "SQL minimo de inicializacao, nao dump real de acervo."
+      ]
+    },
+    {
+      "fonte": "07-abcd",
+      "repositorio": "https://github.com/ABCD-Community/ABCD2.0f-Linux",
+      "arquivos": [],
+      "avisos": [
+        "Nenhum arquivo correspondente encontrado; conferir repositorio e documentacao."
+      ]
+    },
+    {
+      "fonte": "08-dspace-cris",
+      "repositorio": "https://github.com/4Science/DSpace-CRIS-Files",
+      "arquivos": [],
+      "avisos": [
+        "Limite de tamanho atingido; parte dos arquivos foi ignorada."
+      ]
+    },
+    {
+      "fonte": "09-sintetica",
+      "pagina": "https://databasesample.com/datasets/library-sample-database",
+      "arquivos": [
+        {
+          "arquivo": "09-sintetica/sqlite-1k.sql.gz",
+          "bytes": 46141,
+          "sha256": "f7f43f63268e0b2968e107f3baa1aeba7f158d56021d0c83abc24f30f8e91fbf",
+          "url": "https://database-sample-website.s3.eu-north-1.amazonaws.com/datasets/library-sample-database/v2/flagship/1k/sqlite.sql.gz"
+        }
+      ],
+      "avisos": []
+    }
+  ]
+}

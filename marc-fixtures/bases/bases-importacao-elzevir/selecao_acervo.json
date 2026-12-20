@@ -1,0 +1,126 @@
+[
+  {
+    "fonte": "01-evergreen",
+    "manter": [],
+    "fora_do_escopo": [
+      "Open-ILS/src/sql/Pg/950.data.seed-values.sql",
+      "Open-ILS/src/sql/Pg/upgrade/0311.data.query-seed-datatypes.sql",
+      "Open-ILS/src/sql/Pg/upgrade/0895.data.ff_COM_SER_seed_data.sql",
+      "Open-ILS/src/sql/Pg/upgrade/0995.data.popularity-badge-seed-data.sql",
+      "Open-ILS/src/sql/Pg/upgrade/1100.data.display-field-seed-data.sql",
+      "Open-ILS/src/sql/Pg/upgrade/1158.data.fix-typo-in-seed-data.sql"
+    ],
+    "nota": "Seeds SQL de configuracao NAO sao o dump demonstrativo Concerto."
+  },
+  {
+    "fonte": "02-folio",
+    "manter": [
+      "datasets/5kItems/instances.tsv",
+      "datasets/5kItems/recordholdings.tsv",
+      "datasets/cornell/instances.tsv",
+      "datasets/cornell/items.tsv",
+      "datasets/cornell/recordholdings.tsv",
+      "source_data/cornell/FolioExemplars_bibs.mrc",
+      "source_data/cornell/FolioExemplars_mfhds.mrc"
+    ],
+    "fora_do_escopo": [
+      "datasets/5kItems/circulate.tsv",
+      "datasets/5kItems/logins.tsv",
+      "datasets/5kItems/names.tsv",
+      "datasets/5kItems/notes.tsv",
+      "datasets/5kItems/notifications.tsv",
+      "datasets/5kItems/perms.tsv",
+      "datasets/5kItems/requests.tsv",
+      "datasets/common/addressTypes.tsv",
+      "datasets/common/classificationTypes.tsv",
+      "datasets/common/contributorNameTypes.tsv",
+      "datasets/common/groups.tsv",
+      "datasets/common/identifierTypes.tsv",
+      "datasets/common/instanceFormats.tsv",
+      "datasets/common/instanceTypes.tsv",
+      "datasets/common/loanPolicy.tsv",
+      "datasets/common/loanRules.tsv",
+      "datasets/common/loanTypes.tsv",
+      "datasets/common/locCampuses.tsv",
+      "datasets/common/locInstitutions.tsv",
+      "datasets/common/locLibraries.tsv",
+      "datasets/common/locations.tsv",
+      "datasets/common/materials.tsv",
+      "datasets/cornell/circulate.tsv",
+      "datasets/cornell/locCampuses.tsv",
+      "datasets/cornell/locInstitutions.tsv",
+      "datasets/cornell/locLibNameCode.tsv",
+      "datasets/cornell/locLibraries.tsv",
+      "datasets/cornell/locNameCode.tsv",
+      "datasets/cornell/locations.tsv",
+      "datasets/cornell/logins.tsv",
+      "datasets/cornell/names.tsv",
+      "datasets/cornell/notes.tsv",
+      "datasets/cornell/notifications.tsv",
+      "datasets/cornell/perms.tsv",
+      "datasets/cornell/requests.tsv",
+      "datasets/variety/variety.tsv"
+    ],
+    "nota": "Apenas instancias, holdings, itens e MARC; campos de referencia podem exigir lookups adicionais."
+  },
+  {
+    "fonte": "03-slims",
+    "manter": [
+      "install/sampledata.sql",
+      "install/senayan.sql"
+    ],
+    "fora_do_escopo": [],
+    "nota": "Os dois SQL misturam estrutura e possiveis dados adicionais: conteudo nao foi reescrito."
+  },
+  {
+    "fonte": "04-openbiblio",
+    "manter": [
+      "biblio.sql",
+      "biblio_copy.sql",
+      "biblio_field.sql",
+      "biblio_subfield.sql"
+    ],
+    "fora_do_escopo": [
+      "biblio_status_hist.sql",
+      "member.sql",
+      "open_hours.sql"
+    ],
+    "nota": "Apenas biblio + copias + campos + subcampos; dados de leitores excluidos."
+  },
+  {
+    "fonte": "05-biblivre",
+    "manter": [
+      "sql/biblivre4.sql"
+    ],
+    "fora_do_escopo": [],
+    "nota": "SQL de esquema/inicializacao; nao e backup populado."
+  },
+  {
+    "fonte": "06-pmb",
+    "manter": [
+      "tables/en/minimum.sql"
+    ],
+    "fora_do_escopo": [],
+    "nota": "SQL minimo de esquema/inicializacao; nao e backup populado."
+  },
+  {
+    "fonte": "07-abcd",
+    "manter": [],
+    "fora_do_escopo": [],
+    "nota": "Sem arquivos no download original."
+  },
+  {
+    "fonte": "08-dspace-cris",
+    "manter": [],
+    "fora_do_escopo": [],
+    "nota": "Sem arquivos no download original."
+  },
+  {
+    "fonte": "09-sintetica",
+    "manter": [
+      "sqlite-1k.sql.gz"
+    ],
+    "fora_do_escopo": [],
+    "nota": "Dados sinteticos para testes de parser e desempenho, nao migracao de SIGB real."
+  }
+]
