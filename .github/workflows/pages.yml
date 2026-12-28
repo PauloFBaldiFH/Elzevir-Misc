@@ -6,6 +6,11 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
+  # install.ps1 lives in PauloFBaldiFH/Elzevir. A push there cannot start this
+  # workflow without a cross-repository token, so a schedule picks up changes
+  # and redeploys only when the published copy differs.
+  schedule:
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,9 +30,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+
+      # The single source of the Windows installer is install.ps1 at the root
+      # of PauloFBaldiFH/Elzevir on main, the same file that
+      # https://elzevir.app/install.sh mirrors for install.sh. It is copied
+      # into the artifact at deploy time and never committed here.
+      - name: Fetch install.ps1 from Elzevir main
+        id: installer
+        env:
+          SOURCE: https://raw.githubusercontent.com/PauloFBaldiFH/Elzevir/main/install.ps1
+          PUBLISHED: https://elzevir.app/install.ps1
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-all-errors "$SOURCE" -o site/install.ps1
+          # Refuse to publish an empty file, an HTML error page, or anything
+          # that is not the Elzevir installer.
+          test -s site/install.ps1
+          head -n 1 site/install.ps1 | grep -qx '# SPDX-License-Identifier: GPL-3.0-or-later'
+          if grep -qi '<html' site/install.ps1; then echo "::error::install.ps1 looks like HTML"; exit 1; fi
+          wanted=$(sha256sum site/install.ps1 | cut -d' ' -f1)
+          # The query string bypasses any edge cache in front of the site.
+          published=$(curl -fsSL "$PUBLISHED?sha=$wanted" 2>/dev/null | sha256sum | cut -d' ' -f1 || true)
+          echo "install.ps1 source sha256: $wanted"
+          echo "install.ps1 published sha256: $published"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$wanted" = "$published" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.installer.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.installer.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: "site"
-      - id: deployment
+      - if: steps.installer.outputs.changed == 'true'
+        id: deployment
         uses: actions/deploy-pages@v4

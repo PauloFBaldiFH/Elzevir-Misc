@@ -1,2 +1,5 @@
 marc-release-assets/
 marc-fixtures/bases/evergreen-amostras/
+
+# Copied from PauloFBaldiFH/Elzevir by pages.yml at deploy time; never commit it.
+site/install.ps1
