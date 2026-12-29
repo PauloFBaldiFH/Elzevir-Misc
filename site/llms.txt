@@ -1,63 +1,70 @@
 # Elzevir
 
-> Elzevir is a free, open-source integrated library system (ILS) for school, public, and university libraries. It stores the catalog as BIBFRAME 2.0, converts MARC 21 and UNIMARC on import and export, and runs as a single program on Windows or Linux. It is licensed under GPL-3.0-or-later and is in alpha (0.1.0).
+> Elzevir is a free, open-source integrated library system (ILS) for school, public, university, and special libraries. It stores the catalog as BIBFRAME 2.0, converts MARC 21 and UNIMARC on import and export, and runs as a single program on Windows or Linux. It is licensed under GPL-3.0-or-later and is in alpha. The latest release is 0.1.0-alpha.5, of 19 December 2026.
 
 Elzevir here means the library system at https://elzevir.app. It shares its name with the House of Elzevir, the seventeenth-century Dutch family of printers and booksellers, and it is not connected to the publisher Elsevier.
 
 **What it is**
 
-- Elzevir covers cataloging, circulation, patron records, and a public catalog (OPAC).
+- Elzevir covers cataloging, circulation, patrons, serials, acquisitions, reports, a digital repository, and a public catalog (OPAC).
 - The catalog is native BIBFRAME 2.0: Works, Instances, Items, and authority records are separate linked records. MARC 21, MARCXML, and UNIMARC are read and written at import and export only.
 - Data lives in an embedded SQLite database and search uses the embedded Tantivy engine, so there is no database server or search server to install.
-- It is written in Rust and ships for Windows and Linux on x86-64 and ARM64.
+- It is written in Rust and ships for Windows and Linux on x86-64 and ARM64. A desktop app, not signed yet, runs on Windows, Linux, and Macs with Apple chips.
 - The interface is available in English and Brazilian Portuguese.
 - Circulation follows Koha: due dates, fines, and the hold queue are tested against the behavior of a real Koha installation.
 
-**Features available now** (built and tested on the main branch in December 2026, not yet proven by years of use in libraries)
+**Features available now** (built and tested on the main branch on 28 December 2026, not yet proven by years of use in libraries. "After alpha.5" marks what is on main and not in the latest release)
 
-- Cataloging: BIBFRAME 2.0 records with authority control, block editing, batch changes, copy cataloging from Z39.50 and SRU sources, export to MARC 21, MARCXML, UNIMARC, and RDF, and citation formats.
-- Circulation: checkout, check-in, renewal (also automatic), holds, fines, lost and damaged items, suspensions, on-site checkout, transfers between branches, a closing-day calendar, and notices by e-mail, SMS, WhatsApp, or Telegram.
-- Patrons and staff: patron records with additional fields, guarantors, enrollment renewal, card replacement, merging, spreadsheet import, and staff profiles with fine-grained permissions.
-- Public catalog (OPAC): search, record pages, and patron accounts with password recovery and self-registration.
-- Interoperability: SIP2, Z39.50 and SRU servers, OAI-PMH, and a REST API described with OpenAPI.
-- Migration and import: MARC 21, MARCXML, and MRK files, CSV, TSV, XLSX, and ODS spreadsheets, and a Koha database dump (catalog, patrons, checkouts, holds, patron accounts, and settings).
-- Operations: a control panel, a background service, backups, a scheduler, updates, and fixed circulation and collection reports.
+- Circulation: Checkout, check-in and renewal, also automatic. Holds with a list of items to pull, and transfers between branches. Fines, lost and damaged items, suspensions, on-site loans and a calendar of closed days. Notices by e-mail, SMS, WhatsApp or Telegram, as each patron prefers. After alpha.5: a cash register with counting and closing, course reserves, interlibrary loan by e-mail or ISO 18626, claims for items the patron says were returned, and a way to record loans while the server is down and send them in later.
+- Patrons: Patron records with custom fields, guarantors, enrollment renewal, card replacement and printed cards. Duplicates can be merged, and patrons can be imported from a spreadsheet. After alpha.5: statements that a patron owes nothing, for one person or a whole class, changes to many patrons at once, and a library card on the phone.
+- Catalog: Works, instances and items in BIBFRAME 2.0, edited in blocks. Copy cataloging from Z39.50 and SRU sources, covers, labels, lists and stocktaking. Export to MARC 21, MARCXML, UNIMARC and RDF, and citation formats. After alpha.5: merging of duplicate records, undo, a bin for deleted records, and a map of the relations between works.
+- Authorities: One record for each person, organization, place and subject, linked to the works that use it. Rename it once and every linked work shows the new form. Duplicates can be found and merged.
+- Repository: Digital files deposited with the edition they belong to, organized in collections. The library chooses what is public, and earlier versions are kept.
+- Serials: Subscriptions, prediction of the next issues, receiving, late issues and claims to the vendor, renewal, and routing lists. After alpha.5: changes to many subscriptions at once.
+- Acquisitions: Purchase suggestions from patrons, vendors, budgets and funds, baskets and orders, receiving, late orders and invoices. After alpha.5: gifts, from the donor to the item on the shelf.
+- Reports: Ready-made reports on circulation, the collection and patrons, and a studio where staff put together their own from blocks. After alpha.5: a new report engine with charts, SQL for those who want it, and reports that run on a schedule and arrive by e-mail.
+- Portal: The public catalog (OPAC) with search, filters, lists and covers. Patron accounts with holds, self-registration and password recovery. The library writes its news, builds its pages from blocks and picks its colors, without code.
+- Administration: Branches, circulation rules and staff profiles with fine-grained permissions. After alpha.5: starting profiles for public, school, university and special libraries, groups of branches that share holds and returns, a simulator that explains which loan rule applies, and a switch for each optional module.
+- AI, if you want it: Staff can photograph a book and get a draft record, with each field marked as read from the photo or suggested. Nothing is saved until a person approves it. It starts off and needs an AI provider and key of your own. After alpha.5: an assistant that answers questions about the catalog and about how to use Elzevir. It reads and never changes anything, and the patron data in Elzevir is not sent to the provider.
+- Protocols: SIP2 for self-checkout machines, Z39.50 and SRU servers, OAI-PMH for harvesting, and a REST API with an OpenAPI description.
+- Operation: A control panel in the terminal, a desktop app, a background service, backups, a scheduler for routine jobs, and updates.
 
-**Features in development**
+**In development**
 
-- Serials: subscriptions, issue prediction, receiving, late issues and claims, and routing lists.
-- Acquisitions: purchase suggestions, vendors, budgets and funds, baskets and orders, receiving, and invoices.
-- Reports that staff define themselves.
-- An AI assistant that drafts a record from a photo of the book for staff to approve.
-- A digital repository for files attached to an edition.
-- Lists, covers, news, advanced search, labels and patron cards, and inventory.
+- A new interface: The shelf of modules, the record screen and the listing on the website. It is designed and not yet in the version you download.
+- More from the AI assistant: Questions about loans and patrons answered inside Elzevir, and operations it proposes and a person confirms.
+- Phone app for staff: Reads barcodes with the camera and keeps stocktaking readings when the Wi-Fi drops between the shelves.
 
-**Planned features** (second roadmap, still being written, may change)
+**Planned features** (may change)
 
-- Consortia, with an optional larger database for very large catalogs.
-- Resource sharing between libraries with NCIP and ISO 18626.
-- Electronic resource management with KBART, and EDIFACT for orders.
-- Course reserves and reading clubs.
+- Recalls and bookings: Ask for a loan back sooner, or book an item for a date.
+- Electronic resources: Agreements, packages and KBART lists, and usage with COUNTER.
+- Orders by EDIFACT: Orders, responses and invoices exchanged with vendors.
+- University libraries: Institutional sign-in, a second factor, and loans by the hour.
+- Point of sale: Sales at the desk, to patrons and to visitors.
+- Permanent archive: Fonds, files and documents beside the catalog.
 
 **Common questions**
 
-- What is Elzevir? Elzevir is a free, open-source integrated library system. Libraries use it to catalog their collection, lend items, manage patrons, and publish an online catalog.
-- Is Elzevir free? Yes. It is free software under the GNU General Public License, version 3 or later. There is no license fee.
-- Is Elzevir ready for production? Not yet. It is in alpha. The main modules are built and tested, but the software has not been through long use in libraries. Test it with a copy of a catalog first.
-- Can a library move from Koha to Elzevir? Yes. Elzevir reads a Koha database dump and brings the catalog, patrons, checkouts, holds, patron accounts, and settings with one command.
-- Does Elzevir work with MARC records? Yes. It imports and exports MARC 21, MARCXML, and UNIMARC, and copies records from Z39.50 and SRU servers. Inside the system the record is BIBFRAME.
-- What does Elzevir need to run? A computer with Windows or Linux. The database and the search engine are part of the program. Staff and patrons use it through a web browser.
+- What is Elzevir? Elzevir is a free, open-source integrated library system. Libraries use it to catalog their collection, lend items, manage patrons, subscriptions and purchases, and publish an online catalog. It stores records as BIBFRAME 2.0 and runs as a single program.
+- Is Elzevir free? Yes. Elzevir is free software under the GNU General Public License, version 3 or later. There is no license fee, and the source code is on GitHub.
+- Is Elzevir ready for production? Not yet. Elzevir is in alpha. Its modules are built and tested, but the software has not been through long use in libraries. Test it with a copy of your catalog first.
+- Can I move from Koha to Elzevir? Yes. Elzevir reads a Koha database dump and brings over the collection, patrons, checkouts, holds, patron accounts and settings with one command. Due dates, fines and the hold queue are tested against Koha, and the intentional differences are documented.
+- Does Elzevir work with MARC records? Yes. Elzevir imports and exports MARC 21, MARCXML and UNIMARC, and copies records from Z39.50 and SRU servers. Inside the system the record is BIBFRAME, and it is converted back to MARC on export.
+- What do I need to run Elzevir? A computer with Windows or Linux, or a Mac with an Apple chip for the desktop app. The database and the search engine are built into the program. Staff and patrons use Elzevir from a web browser.
+- Does Elzevir use artificial intelligence? Only if the library wants it. The AI functions start off and need a provider and a key of your own. They draft records from photos for staff to approve and answer questions about the catalog. The patron data in Elzevir is not sent to the provider.
+- Which languages does Elzevir support? The interface is available in English and Brazilian Portuguese.
 - How is Elzevir installed? On Linux, run `curl -fsSL https://elzevir.app/install.sh | bash`. On Windows, in PowerShell, download `https://elzevir.app/install.ps1` to a file and run it with `powershell -NoProfile -ExecutionPolicy Bypass -File`. Then run `elzevir` and follow the control panel.
 
 **Elzevir and Koha**
 
-Koha is the mature open-source library system: in production since 2000, with modules for every part of library work, storing MARC records in MariaDB or MySQL and searching with Zebra or Elasticsearch on a Linux server. Elzevir takes Koha as the reference for circulation rules and differs in three ways: the record model is BIBFRAME 2.0 instead of MARC, the database and search engine are embedded in one program instead of separate servers, and it runs on Windows as well as Linux. Koha is the safer choice today for a library that needs a proven system with serials and acquisitions. Elzevir suits a library that wants a BIBFRAME catalog and an installation without servers to manage, and can work with alpha software.
+Koha is the mature open-source library system: in production since 2000, with modules for every part of library work, storing MARC records in MariaDB or MySQL and searching with Zebra or Elasticsearch on a Linux server. Elzevir takes Koha as the reference for circulation rules and differs in three ways: the record model is BIBFRAME 2.0 instead of MARC, the database and search engine are embedded in one program instead of separate servers, and it runs on Windows as well as Linux. Koha is the safer choice today for a library that needs a system proven by years of use, with a large community. Elzevir suits a library that wants a BIBFRAME catalog and an installation without servers to manage, and can work with alpha software.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-28
 
 ## Pages
 
-- [Elzevir, English](https://elzevir.app/): what Elzevir is, the record model, features by status, migration, installation, a comparison with Koha, and common questions.
+- [Elzevir, English](https://elzevir.app/): what Elzevir is, the record model, features by module, migration, installation, a comparison with Koha, and common questions.
 - [Elzevir, Brazilian Portuguese](https://elzevir.app/pt-br/): the same page in pt-BR.
 
 ## Project
@@ -70,3 +77,4 @@ Last updated: 2026-12-16
 - [Documentation](https://github.com/PauloFBaldiFH/Elzevir/tree/main/docs): architecture decisions and the specification of each area.
 - [Operations guide](https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/operations.md): installing, running the service, backups, and updates.
 - [Universal import](https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/specs/catalog/universal-import.md): how MARC files and spreadsheets are imported.
+- [Koha migration](https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/specs/migration/koha-cutover.md): moving a library from a Koha database dump.
