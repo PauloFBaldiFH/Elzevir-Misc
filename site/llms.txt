@@ -60,7 +60,7 @@ Elzevir here means the library system at https://elzevir.app. It shares its name
 
 Koha is the mature open-source library system: in production since 2000, with modules for every part of library work, storing MARC records in MariaDB or MySQL and searching with Zebra or Elasticsearch on a Linux server. Elzevir takes Koha as the reference for circulation rules and differs in three ways: the record model is BIBFRAME 2.0 instead of MARC, the database and search engine are embedded in one program instead of separate servers, and it runs on Windows as well as Linux. Koha is the safer choice today for a library that needs a system proven by years of use, with a large community. Elzevir suits a library that wants a BIBFRAME catalog and an installation without servers to manage, and can work with alpha software.
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 ## Pages
 

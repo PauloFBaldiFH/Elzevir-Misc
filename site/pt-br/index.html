@@ -13,14 +13,15 @@
 <link rel="alternate" hreflang="en" href="https://elzevir.app/">
 <link rel="alternate" hreflang="pt-BR" href="https://elzevir.app/pt-br/">
 <link rel="alternate" hreflang="x-default" href="https://elzevir.app/">
-<link rel="icon" href="../favicon.ico?v=4" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=4">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=4">
+<link rel="icon" href="../favicon.ico?v=5" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=5">
 <link rel="preload" href="../fonts/libre-caslon-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Browsers and the CDN keep the style, the scripts and the icons apart from this page: raise v on all of them, here and in the other language's page, whenever one changes. -->
-<link rel="stylesheet" href="../site.css?v=4">
-<script src="../theme.js?v=4"></script>
+<link rel="stylesheet" href="../site.css?v=5">
+<link rel="stylesheet" href="../record.css?v=5">
+<script src="../theme.js?v=5"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Elzevir">
 <meta property="og:title" content="Elzevir: sistema de bibliotecas de código aberto em BIBFRAME">
@@ -70,7 +71,7 @@
         "height": 630
       },
       "inLanguage": "pt-BR",
-      "dateModified": "2026-12-28"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "SoftwareApplication",
@@ -116,7 +117,7 @@
         "Migração do Koha, de arquivos MARC e de planilhas",
         "Banco SQLite e busca Tantivy embutidos, sem servidores separados"
       ],
-      "dateModified": "2026-12-28"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "FAQPage",
@@ -200,8 +201,8 @@
   ]
 }
 </script>
-<script type="module" src="../cords.js?v=4"></script>
-<script type="module" src="../copy.js?v=4"></script>
+<script type="module" src="../record.js?v=5"></script>
+<script type="module" src="../copy.js?v=5"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -306,50 +307,12 @@
   <div class="wrap">
     <h2 id="bibframe-title">O catálogo é um conjunto de registros ligados</h2>
     <p class="prose">Um romance pode ter várias edições, e cada edição, vários exemplares. O BIBFRAME dá a cada um o seu registro, e o Elzevir os liga por cordas. Corrija o título em um só lugar, acrescente uma edição à obra a que ela pertence e continue sabendo qual exemplar está emprestado.</p>
-    <figure class="demo">
-      <div class="record" data-nosnippet>
-        <div class="column-heads" aria-hidden="true"><b>Autoridades</b><b>Obra</b><b>Instância</b><b>Exemplares</b></div>
-        <div class="column authorities">
-          <h3>Autoridades</h3>
-          <div class="block is-auth" data-node="auth-1"><div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg><b>Autor</b></div><p class="block-name">Assis, Machado de, 1839-1908</p></div>
-          <div class="block is-auth" data-node="auth-2"><div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg><b>Assunto</b></div><p class="block-name">Ficção brasileira</p></div>
-          <div class="block is-auth" data-node="auth-3"><div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-periodo"></use></svg><b>Período</b></div><p class="block-name">Brasil -- Império, 1822-1889</p></div>
-        </div>
-        <div class="column">
-          <h3>Obra</h3>
-          <div class="block is-work" data-node="work-1" data-from="auth-1 auth-2 auth-3">
-            <div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Text"></use></svg><b>Obra</b> <span>Português</span></div>
-            <p class="block-name">Memórias póstumas de Brás Cubas</p>
-            <dl class="fields"><div><dt>Tipo</dt><dd>Texto</dd></div><div><dt>Forma</dt><dd>Romance</dd></div><div><dt>Classificação</dt><dd>869.3</dd></div><div><dt>Público</dt><dd>Adulto</dd></div><div class="whole"><dt>Resumo</dt><dd>Um defunto autor conta, sem pressa e sem remorso, a própria vida: os amores com Virgília, a política e o emplasto que não chegou a existir.</dd></div></dl>
-          </div>
-        </div>
-        <div class="column editions">
-          <h3>Instâncias e exemplares</h3>
-          <div class="edition">
-            <div class="block is-inst" data-node="inst-1" data-from="work-1">
-              <div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><b>Instância</b> <span>2ª edição, 2008</span></div>
-              <svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#d9dcd6"/><path d="M32 120V72a28 28 0 0 1 56 0v48z" fill="#2b3a35"/><path d="M46 76h28M46 86h28M46 96h16" stroke="#d9dcd6" stroke-width="2.5"/><path d="M10 120h100" stroke="#2b3a35" stroke-width="3"/><g fill="#1b1b1b" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="138" font-size="9.5">Memórias</text><text x="60" y="149" font-size="9.5">póstumas de</text><text x="60" y="160" font-size="9.5">Brás Cubas</text></g></svg>
-              <p class="block-name">Memórias póstumas de Brás Cubas</p>
-              <p class="block-by">Machado de Assis</p>
-              <dl class="fields"><div><dt>Publicação</dt><dd>São Paulo: Editora Modelo, 2008</dd></div><div><dt>Descrição física</dt><dd>240 p. ; 21 cm</dd></div><div><dt>ISBN</dt><dd>9786500000061</dd></div><div><dt>Suporte</dt><dd>Impresso</dd></div></dl>
-            </div>
-            <ul class="column" aria-label="Exemplares">
-              <li class="count"><b>3 exemplares</b><span class="free">1 disponível</span><span class="lent">1 emprestado</span><span class="transit">1 em trânsito</span></li>
-              <li class="item free" data-node="item-1" data-from="inst-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Biblioteca Central, Acervo geral<br><b>869.3 A848m</b> <i>nº 001213</i></span></li>
-              <li class="item lent" data-node="item-2" data-from="inst-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Biblioteca Central, Acervo geral<br><b>869.3 A848m</b> <em>até 20/01/2027</em></span></li>
-              <li class="item transit" data-node="item-3" data-from="inst-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Unidade Norte, Acervo geral<br><b>869.3 A848m</b> <em>Em trânsito</em></span></li>
-            </ul>
-          </div>
-          <div class="edition">
-            <div class="block is-inst" data-node="inst-2" data-from="work-1"><div class="folded"><svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#4c2b4f"/><g fill="none" stroke="#f3d9b1" stroke-width="3"><path d="M46 122V88a14 14 0 0 1 28 0v34"/><path d="M36 122V88a24 24 0 0 1 48 0v34"/><path d="M26 122V88a34 34 0 0 1 68 0v34"/><path d="M16 122V88a44 44 0 0 1 88 0v34"/></g><g fill="#fbf7ee" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="138" font-size="9.5">Memórias</text><text x="60" y="149" font-size="9.5">póstumas de</text><text x="60" y="160" font-size="9.5">Brás Cubas</text></g></svg><p><small>2019</small><b>Memórias póstumas de Brás Cubas</b><small>Curitiba: Livraria Exemplo</small></p></div></div>
-            <ul class="column" aria-label="Exemplares">
-              <li class="item free" data-node="item-4" data-from="inst-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span><b>1 exemplar</b> <em>1 disponível</em></span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <figcaption>Um registro aberto na nova interface, com dados de exemplo. Em tela larga, aponte para um bloco para acender tudo o que está ligado a ele.</figcaption>
-    </figure>
+    <p class="prose">Experimente aqui, na nova interface. Abra um bloco para ver todos os campos, edite pelo lápis, acrescente uma edição ou um exemplar, empreste um exemplar e desfaça. Em tela larga, puxe uma corda pelo sinal de mais, de um bloco até outro. Os dados são de exemplo: nada é salvo, e recarregar a página traz tudo de volta.</p>
+  </div>
+  <div class="record-demo" role="region" aria-label="Catálogo de exemplo, para experimentar" data-record-demo data-nosnippet>
+    <noscript><p>O catálogo de exemplo precisa de JavaScript.</p></noscript>
+  </div>
+  <div class="wrap">
     <dl class="parts">
       <div><dt class="is-auth"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-authorities"></use></svg>Autoridades</dt><dd>Nomes e assuntos controlados, cada um compartilhado por todas as obras que o usam.</dd></div>
       <div><dt class="is-work"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Text"></use></svg>Obra</dt><dd>A criação intelectual: título, autoria, idioma e assuntos.</dd></div>
@@ -433,7 +396,7 @@
     <div>
       <h2>Em desenvolvimento</h2>
       <dl class="plain-list">
-        <div><dt>Nova interface</dt><dd>A estante de módulos, a tela do registro e a listagem mostradas nesta página. Ela está desenhada e ainda não faz parte da versão que você baixa.</dd></div>
+        <div><dt>Nova interface</dt><dd>A estante de módulos, a tela do registro e a listagem que você experimenta nesta página. Ela está desenhada e ainda não faz parte da versão que você baixa.</dd></div>
         <div><dt>Mais do assistente de IA</dt><dd>Perguntas sobre empréstimos e leitores respondidas dentro do Elzevir, e operações que ele propõe e uma pessoa confirma.</dd></div>
         <div><dt>Aplicativo de celular para a equipe</dt><dd>Lê códigos de barras com a câmera e guarda as leituras do inventário quando o Wi-Fi cai entre as estantes.</dd></div>
       </dl>
@@ -464,71 +427,6 @@
       <li>Confirme a importação.</li>
     </ol>
     <p class="prose">Ele lê arquivos MARC 21 em ISO 2709, MARCXML e MRK e planilhas CSV, TSV, XLSX e ODS. Do Koha, um comando lê a cópia do banco de dados e traz acervo, leitores, empréstimos, reservas e configurações de uma vez. Os detalhes estão na <a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/specs/catalog/universal-import.md" hreflang="en">especificação da importação</a> e no <a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/specs/migration/koha-cutover.md" hreflang="en">guia de migração do Koha</a>, em inglês.</p>
-    <figure class="demo">
-      <div class="listing" data-nosnippet>
-        <article class="row">
-          <div class="row-work">
-            <p class="row-top"><b><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Text"></use></svg>Texto</b><span>Português</span><span>869.3</span></p>
-            <p class="row-title">O alienista</p>
-            <dl><div><dt>Forma</dt><dd>Novela</dd></div><div><dt>Público</dt><dd>Adolescente</dd></div></dl>
-            <p class="tags"><span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg>Machado de Assis</span><span class="tag subject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg>Ficção brasileira</span><span class="tag subject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg>Loucura</span></p>
-          </div>
-          <div class="row-edition">
-            <svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#2f6b4f"/><path d="M14 118V70h92v48z" fill="#f4efe1"/><path d="M8 70 60 42l52 28z" fill="#1d4633"/><path d="M24 80h11v14H24zM42 80h11v14H42zM60 80h11v14H60zM78 80h11v14H78zM52 100h16v18H52z" fill="#2f6b4f"/><g fill="#fbf7ee" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="142" font-size="11.5">O alienista</text></g></svg>
-            <div>
-              <p class="row-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg>O alienista</p>
-              <p class="row-by">Machado de Assis</p>
-              <dl><div><dt>Publicação</dt><dd>Curitiba: Livraria Exemplo, 2011</dd></div><div><dt>Físico</dt><dd>96 p. ; 18 cm</dd></div><div><dt>ISBN</dt><dd>9786500000085</dd></div><div><dt>Suporte</dt><dd>Impresso</dd></div></dl>
-            </div>
-            <ul class="row-items" aria-label="Exemplares">
-              <li class="count"><b>2 exemplares</b><span class="free">2 disponíveis</span></li>
-              <li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Biblioteca Central, Acervo geral<br><b>869.3 A848a</b> <i>nº 001217</i></span></li><li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Biblioteca Central, Acervo geral<br><b>869.3 A848a</b> <i>nº 001218</i></span></li>
-            </ul>
-          </div>
-        </article>
-        <article class="row">
-          <div class="row-work">
-            <p class="row-top"><b><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-MovingImage"></use></svg>Imagem em movimento</b><span>Português</span><span>791.43</span></p>
-            <p class="row-title">Missa do galo: curta-metragem</p>
-            <dl><div><dt>Forma</dt><dd>Filme de ficção</dd></div><div><dt>Público</dt><dd>Adulto</dd></div></dl>
-            <p class="tags"><span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg>Inês Prado</span><span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg>Machado de Assis</span><span class="tag subject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg>Contos brasileiros</span></p>
-          </div>
-          <div class="row-edition">
-            <svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#141414"/><path d="M52 118V82h16v36z" fill="#ece7dc"/><path d="M60 44c10 14 10 22 0 30-10-8-10-16 0-30z" fill="#f2c879"/><path d="M60 82V72" stroke="#ece7dc" stroke-width="2"/><g fill="#fbf7ee" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="142" font-size="11.5">Missa do galo</text></g></svg>
-            <div>
-              <p class="row-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Disc"></use></svg>Missa do galo: curta-metragem</p>
-              <p class="row-by">direção de Inês Prado</p>
-              <dl><div><dt>Publicação</dt><dd>Rio de Janeiro: Filmes Modelo, 2006</dd></div><div><dt>Físico</dt><dd>1 disco (22 min) : son., color. ; 12 cm</dd></div><div><dt>Suporte</dt><dd>Disco</dd></div></dl>
-            </div>
-            <ul class="row-items" aria-label="Exemplares">
-              <li class="count"><b>1 exemplar</b><span class="free">1 disponível</span></li>
-              <li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Disc"></use></svg><span>Biblioteca Central, Audiovisual<br><b>DVD 791.43 M678</b> <i>nº 001222</i></span></li>
-            </ul>
-          </div>
-        </article>
-        <article class="row">
-          <div class="row-work">
-            <p class="row-top"><b><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Text"></use></svg>Texto</b><span>Português</span><span>869.3</span></p>
-            <p class="row-title">Contos para ler com os dedos</p>
-            <dl><div><dt>Forma</dt><dd>Conto</dd></div><div><dt>Público</dt><dd>Leitores de braile</dd></div></dl>
-            <p class="tags"><span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg>Machado de Assis</span><span class="tag subject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg>Contos brasileiros</span></p>
-          </div>
-          <div class="row-edition">
-            <svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#3a3f6b"/><g fill="#fff"><circle cx="30" cy="56" r="5"/><circle cx="30" cy="72" r="5"/><circle cx="46" cy="56" r="5"/><circle cx="70" cy="56" r="5"/><circle cx="86" cy="72" r="5"/><circle cx="70" cy="88" r="5"/><circle cx="30" cy="104" r="5"/><circle cx="46" cy="104" r="5"/><circle cx="70" cy="104" r="5"/><circle cx="86" cy="104" r="5"/><circle cx="46" cy="88" r="5"/></g><g fill="#fbf7ee" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="142" font-size="11.5">Contos para ler</text><text x="60" y="155" font-size="11.5">com os dedos</text></g></svg>
-            <div>
-              <p class="row-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Tactile"></use></svg>Contos para ler com os dedos</p>
-              <p class="row-by">Machado de Assis</p>
-              <dl><div><dt>Publicação</dt><dd>São Paulo: Editora Modelo, 2012</dd></div><div><dt>Físico</dt><dd>2 v. em braile ; 30 cm</dd></div><div><dt>ISBN</dt><dd>9786500000108</dd></div><div><dt>Suporte</dt><dd>Tátil</dd></div></dl>
-            </div>
-            <ul class="row-items" aria-label="Exemplares">
-              <li class="count"><b>2 exemplares</b><span class="free">2 disponíveis</span></li>
-              <li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Tactile"></use></svg><span>Biblioteca Central, Acervo geral<br><b>B 869.3 A848c v.1</b> <i>nº 001229</i></span></li><li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Tactile"></use></svg><span>Biblioteca Central, Acervo geral<br><b>B 869.3 A848c v.2</b> <i>nº 001230</i></span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
-      <figcaption>A listagem do catálogo na nova interface, com dados de exemplo: um livro, um filme e uma edição em braile.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -650,7 +548,7 @@ if (Test-Path $script) { powershell -NoProfile -ExecutionPolicy Bypass -File $sc
       <li><a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/PRIVACY.pt-BR.md">Privacidade</a></li>
       <li><a href="../" lang="en" hreflang="en">English</a></li>
     </ul>
-    <p>Página atualizada em <time datetime="2026-12-28">28 de dezembro de 2026</time>.</p>
+    <p>Página atualizada em <time datetime="2026-12-29">29 de dezembro de 2026</time>.</p>
   </div>
 </footer>
 </body>
