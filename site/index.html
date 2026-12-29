@@ -5,33 +5,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elzevir: open-source library system built on BIBFRAME</title>
-<meta name="description" content="Elzevir is a free, open-source integrated library system (ILS): BIBFRAME cataloging, circulation, OPAC and migration from Koha. Runs on Windows and Linux.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1120">
+<meta name="description" content="Elzevir is a free, open-source integrated library system (ILS): BIBFRAME cataloging, circulation, serials, acquisitions, OPAC and migration from Koha.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#142025" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://elzevir.app/">
 <link rel="alternate" hreflang="en" href="https://elzevir.app/">
 <link rel="alternate" hreflang="pt-BR" href="https://elzevir.app/pt-br/">
 <link rel="alternate" hreflang="x-default" href="https://elzevir.app/">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="elzevir-mark.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Browsers and the CDN keep site.css, cords.js and copy.js apart from this page: raise v on all three, here and in the other language's page, whenever one of them changes. -->
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="icon" href="favicon.ico?v=4" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="preload" href="fonts/libre-caslon-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Browsers and the CDN keep the style, the scripts and the icons apart from this page: raise v on all of them, here and in the other language's page, whenever one changes. -->
+<link rel="stylesheet" href="site.css?v=4">
+<script src="theme.js?v=4"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Elzevir">
 <meta property="og:title" content="Elzevir: open-source library system built on BIBFRAME">
-<meta property="og:description" content="A free integrated library system: BIBFRAME cataloging, circulation, public catalog and migration from Koha or MARC. One program for Windows or Linux.">
+<meta property="og:description" content="A free integrated library system: BIBFRAME cataloging, circulation, serials, acquisitions, public catalog and migration from Koha or MARC. One program.">
 <meta property="og:url" content="https://elzevir.app/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
-<meta property="og:image" content="https://elzevir.app/assets/elzevir-social.jpg">
+<meta property="og:image" content="https://elzevir.app/elzevir-social-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Elzevir, an open-source library system built on BIBFRAME, beside its cataloging screen with authorities linked to a work by cords.">
+<meta property="og:image:alt" content="Elzevir, an open-source library system built on BIBFRAME, above a shelf of ten books, one for each module.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Elzevir: open-source library system built on BIBFRAME">
-<meta name="twitter:description" content="A free integrated library system: BIBFRAME cataloging, circulation, public catalog and migration from Koha or MARC.">
-<meta name="twitter:image" content="https://elzevir.app/assets/elzevir-social.jpg">
+<meta name="twitter:description" content="A free integrated library system: BIBFRAME cataloging, circulation, serials, acquisitions, public catalog and migration from Koha or MARC. One program.">
+<meta name="twitter:image" content="https://elzevir.app/elzevir-social-en.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,47 +47,76 @@
       "name": "Elzevir",
       "alternateName": "Elzevir library system",
       "description": "Elzevir is a free, open-source integrated library system built on BIBFRAME.",
-      "inLanguage": ["en", "pt-BR"]
+      "inLanguage": [
+        "en",
+        "pt-BR"
+      ]
     },
     {
       "@type": "WebPage",
       "@id": "https://elzevir.app/#webpage",
       "url": "https://elzevir.app/",
       "name": "Elzevir: open-source library system built on BIBFRAME",
-      "isPartOf": { "@id": "https://elzevir.app/#website" },
-      "about": { "@id": "https://elzevir.app/#software" },
-      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://elzevir.app/assets/elzevir-social.jpg", "width": 1200, "height": 630 },
+      "isPartOf": {
+        "@id": "https://elzevir.app/#website"
+      },
+      "about": {
+        "@id": "https://elzevir.app/#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://elzevir.app/elzevir-social-en.jpg",
+        "width": 1200,
+        "height": 630
+      },
       "inLanguage": "en",
-      "dateModified": "2026-12-16"
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://elzevir.app/#software",
       "name": "Elzevir",
-      "alternateName": ["Elzevir library system", "Elzevir ILS"],
-      "description": "Elzevir is a free, open-source integrated library system (ILS) for school, public and university libraries. It stores the catalog as BIBFRAME 2.0, converts MARC 21 and UNIMARC at import and export, and runs as a single program on Windows or Linux.",
+      "alternateName": [
+        "Elzevir library system",
+        "Elzevir ILS"
+      ],
+      "description": "Elzevir is a free, open-source integrated library system (ILS) for school, public, university and special libraries. It stores the catalog as BIBFRAME 2.0, converts MARC 21 and UNIMARC at import and export, and runs as a single program on Windows or Linux, with a desktop app that also runs on Macs with Apple chips.",
       "url": "https://elzevir.app/",
-      "image": "https://elzevir.app/assets/elzevir-social.jpg",
+      "image": "https://elzevir.app/elzevir-social-en.jpg",
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "Integrated library system",
-      "operatingSystem": "Windows, Linux",
-      "inLanguage": ["en", "pt-BR"],
+      "operatingSystem": "Windows, Linux, macOS",
+      "softwareVersion": "0.1.0-alpha.5",
+      "inLanguage": [
+        "en",
+        "pt-BR"
+      ],
       "isAccessibleForFree": true,
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "downloadUrl": "https://github.com/PauloFBaldiFH/Elzevir/releases",
-      "sameAs": ["https://github.com/PauloFBaldiFH/Elzevir"],
+      "sameAs": [
+        "https://github.com/PauloFBaldiFH/Elzevir"
+      ],
       "featureList": [
         "Cataloging in BIBFRAME 2.0 with works, instances, items and authority records",
         "Import and export of MARC 21, MARCXML and UNIMARC, and RDF export",
         "Circulation: checkout, check-in, renewal, holds, fines and notices",
         "Patron records and staff profiles with fine-grained permissions",
+        "Serials: subscriptions, issue prediction, receiving and claims",
+        "Acquisitions: suggestions, vendors, budgets, orders, receiving and invoices",
+        "Reports built from blocks",
+        "Digital repository",
         "Public catalog (OPAC) with patron accounts",
         "SIP2, Z39.50, SRU and OAI-PMH servers and a REST API",
         "Migration from Koha, MARC files and spreadsheets",
         "Embedded SQLite database and Tantivy search, with no separate servers"
       ],
-      "dateModified": "2026-12-16"
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "FAQPage",
@@ -93,68 +126,114 @@
         {
           "@type": "Question",
           "name": "What is Elzevir?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Elzevir is a free, open-source integrated library system. Libraries use it to catalog their collection, lend items, manage patrons and publish an online catalog. It stores records as BIBFRAME 2.0 and runs as a single program on Windows or Linux." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elzevir is a free, open-source integrated library system. Libraries use it to catalog their collection, lend items, manage patrons, subscriptions and purchases, and publish an online catalog. It stores records as BIBFRAME 2.0 and runs as a single program."
+          }
         },
         {
           "@type": "Question",
           "name": "Is Elzevir free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Elzevir is free software under the GNU General Public License, version 3 or later. There is no license fee, and the source code is on GitHub." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Elzevir is free software under the GNU General Public License, version 3 or later. There is no license fee, and the source code is on GitHub."
+          }
         },
         {
           "@type": "Question",
           "name": "Is Elzevir ready for production?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not yet. Elzevir is in alpha. Cataloging, circulation, patron records and the public catalog are built and tested, but the software has not been through long use in libraries. Test it with a copy of your catalog first." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Elzevir is in alpha. Its modules are built and tested, but the software has not been through long use in libraries. Test it with a copy of your catalog first."
+          }
         },
         {
           "@type": "Question",
           "name": "Can I move from Koha to Elzevir?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Elzevir reads a Koha database dump and brings over the collection, patrons, checkouts, holds, patron accounts and settings with one command. Its due dates, fines and hold queue are tested against Koha, so they behave the same way." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Elzevir reads a Koha database dump and brings over the collection, patrons, checkouts, holds, patron accounts and settings with one command. Due dates, fines and the hold queue are tested against Koha, and the intentional differences are documented."
+          }
         },
         {
           "@type": "Question",
           "name": "Does Elzevir work with MARC records?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Elzevir imports and exports MARC 21, MARCXML and UNIMARC, and copies records from Z39.50 and SRU servers. Inside the system the record is BIBFRAME, and it is converted back to MARC on export." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Elzevir imports and exports MARC 21, MARCXML and UNIMARC, and copies records from Z39.50 and SRU servers. Inside the system the record is BIBFRAME, and it is converted back to MARC on export."
+          }
         },
         {
           "@type": "Question",
           "name": "What do I need to run Elzevir?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A computer with Windows or Linux. The database and the search engine are built into the program, so there is nothing else to install. Staff and patrons use Elzevir from a web browser." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A computer with Windows or Linux, or a Mac with an Apple chip for the desktop app. The database and the search engine are built into the program. Staff and patrons use Elzevir from a web browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Elzevir use artificial intelligence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the library wants it. The AI functions start off and need a provider and a key of your own. They draft records from photos for staff to approve and answer questions about the catalog. The patron data in Elzevir is not sent to the provider."
+          }
         },
         {
           "@type": "Question",
           "name": "Which languages does Elzevir support?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The interface is available in English and Brazilian Portuguese." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The interface is available in English and Brazilian Portuguese."
+          }
         },
         {
           "@type": "Question",
           "name": "Is Elzevir related to the Elzevir printers or to Elsevier?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Elzevir the library system shares its name with the House of Elzevir, the Dutch family of printers and booksellers of the 17th century. It has no connection to the publisher Elsevier." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Elzevir the library system shares its name with the House of Elzevir, the Dutch family of printers and booksellers of the 17th century. It has no connection to the publisher Elsevier."
+          }
         }
       ]
     }
   ]
 }
 </script>
-<script type="module" src="cords.js?v=3"></script>
-<script type="module" src="copy.js?v=3"></script>
+<script type="module" src="cords.js?v=4"></script>
+<script type="module" src="copy.js?v=4"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-  <symbol id="icon-content-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12v-4"/></symbol>
-  <symbol id="icon-agent-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-  <symbol id="icon-agent-organization" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01"/></symbol>
-  <symbol id="icon-subject-topic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
-  <symbol id="icon-subject-place" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-  <symbol id="icon-status-available" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="currentColor"/></symbol>
+  <symbol id="i-circulation" viewBox="0 0 24 24"><path d="M4 8.5h14M14.5 5 18 8.5 14.5 12M20 15.5H6M9.5 12 6 15.5 9.5 19"></path></symbol>
+  <symbol id="i-patrons" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><circle cx="8.7" cy="10.3" r="1.9"></circle><path d="M5.7 15.8c.4-1.7 1.5-2.5 3-2.5s2.6.8 3 2.5M14.7 10.2h3.3M14.7 13.8h3.3"></path></symbol>
+  <symbol id="i-catalog" viewBox="0 0 24 24"><path d="M12 6.7C10 5.2 7 4.6 3.5 4.9v13.3c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7V4.9C17 4.6 14 5.2 12 6.7zM12 6.7v13.2"></path></symbol>
+  <symbol id="i-authorities" viewBox="0 0 24 24"><g transform="rotate(-38 12 12)"><path d="M10.5 8.5H6.2a3.5 3.5 0 0 0 0 7h4.3M13.5 8.5h4.3a3.5 3.5 0 0 1 0 7h-4.3M8.5 12h7"></path></g></symbol>
+  <symbol id="i-repository" viewBox="0 0 24 24"><path d="M3.5 5h17v4.2h-17zM5 9.2V19.5h14V9.2M9.7 13h4.6"></path></symbol>
+  <symbol id="i-serials" viewBox="0 0 24 24"><rect x="8" y="3.8" width="12.2" height="14" rx="1.5"></rect><path d="M8 6.8H4.5v12a1.5 1.5 0 0 0 1.5 1.5h10.7v-2.5M11.3 7.7h5.6M11.3 11h5.6M11.3 14.2h3"></path></symbol>
+  <symbol id="i-acquisitions" viewBox="0 0 24 24"><path d="M3.8 10h16.4l-1.7 9.5h-13zM8.2 10 11 4.5M15.8 10 13 4.5M9.7 13.2v3M14.3 13.2v3"></path></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24"><path d="M3.8 20h16.4M7 20v-6.5M12 20V4.5M17 20v-9.5"></path></symbol>
+  <symbol id="i-portal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect><path d="M3 9h18M6.5 12.7h5.5M6.5 15.8h5.5M15.2 12.7h2.6v3.1h-2.6z"></path></symbol>
+  <symbol id="i-admin" viewBox="0 0 24 24"><path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"></path><circle cx="15" cy="7.5" r="2.5"></circle><circle cx="9" cy="16.5" r="2.5"></circle></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"></circle><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"></path></symbol>
+  <symbol id="i-assunto" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3.5 8 20.5M16 3.5l-2 17"></path></symbol>
+  <symbol id="i-periodo" viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5c0 4.5 3 6 4 8.5 1-2.5 4-4 4-8.5M8 20.5c0-4.5 3-6 4-8.5 1 2.5 4 4 4 8.5"></path></symbol>
+  <symbol id="i-Text" viewBox="0 0 24 24"><path d="M5 3.5h14v17H5zM8.3 8h7.4M8.3 12h7.4M8.3 16h4.5"></path></symbol>
+  <symbol id="i-Print" viewBox="0 0 24 24"><path d="M2.5 5H8a4 4 0 0 1 4 4v11.5a3 3 0 0 0-3-3H2.5zM21.5 5H16a4 4 0 0 0-4 4v11.5a3 3 0 0 1 3-3h6.5z"></path></symbol>
+  <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M10 5v10M13 5v14M16 5v10M20 5v14"></path></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3.8c.7 5 3.2 7.5 8.2 8.2-5 .7-7.5 3.2-8.2 8.2-.7-5-3.2-7.5-8.2-8.2 5-.7 7.5-3.2 8.2-8.2z"></path></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM4.2 12h15.6M12 4c-4.5 4.7-4.5 11.3 0 16M12 4c4.5 4.7 4.5 11.3 0 16"></path></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+  <symbol id="i-MovingImage" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M7 5v14M17 5v14M3 9.7h4M3 14.3h4M17 9.7h4M17 14.3h4"></path></symbol>
+  <symbol id="i-Disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="2.3"></circle><path d="M12 6.3a5.7 5.7 0 0 1 5.7 5.7"></path></symbol>
+  <symbol id="i-Tactile" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="1.5"></rect><circle cx="9" cy="8" r=".9" fill="currentColor"></circle><circle cx="15" cy="8" r=".9" fill="currentColor"></circle><circle cx="9" cy="12" r=".9" fill="currentColor"></circle><circle cx="9" cy="16" r=".9" fill="currentColor"></circle><circle cx="15" cy="16" r=".9" fill="currentColor"></circle></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="./">
-      <img src="elzevir-mark.svg" alt="" width="40" height="40">
-      Elzevir
-    </a>
+    <a class="brand" href="./"><img src="elzevir-mark.svg" alt="" width="38" height="38">Elzevir</a>
     <nav class="site-nav" aria-label="Sections">
       <a href="#bibframe">BIBFRAME</a>
       <a href="#features">Features</a>
@@ -166,6 +245,7 @@
     <div class="site-tools">
       <a href="pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a>
       <a href="https://github.com/PauloFBaldiFH/Elzevir">GitHub</a>
+      <button type="button" class="theme-toggle" aria-label="Switch between light and dark" title="Switch between light and dark" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"></use></svg></button>
     </div>
   </div>
 </header>
@@ -174,240 +254,199 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <h1 id="hero-title">Elzevir is an <span class="nowrap">open-source</span> library system built on BIBFRAME</h1>
-    <p class="lead">It catalogs works, editions and copies as linked records, lends them, runs the public catalog, and brings in the collection you already have from Koha, MARC files or spreadsheets. It installs as one program on Windows or Linux.</p>
+    <h1 id="hero-title">Elzevir is an open-source library system built on BIBFRAME</h1>
+    <p class="lead">It catalogs, lends, buys, receives magazines, reports and runs the public catalog. It brings in the collection you already have from Koha, MARC files or spreadsheets, and it is one program to install.</p>
     <div class="actions">
       <a class="button" href="#install">Install Elzevir</a>
       <a class="button button-quiet" href="https://github.com/PauloFBaldiFH/Elzevir">Source code on GitHub</a>
     </div>
     <p class="release-note">Elzevir is in alpha. Test it with a copy of your catalog before you depend on it.</p>
-  </div>
-  <div class="canvas-band hero-shot">
-    <div class="wrap">
-      <figure class="demo">
-        <div class="catalog-demo" data-nosnippet>
-          <div class="family-grid">
-            <div class="track track-auth">
-              <div class="col-header">Authorities</div>
-              <div class="card card-auth" data-level="auth" data-node="a0">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Agent</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value">Cass, Kiera 1981-</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a1">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Agent</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value">Clemente, Cristian</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a2">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Subject</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Literatura infantojuvenil americana</span></div>
-              </div>
-            </div>
-            <div class="track track-hub">
-              <div class="col-header">Hub</div>
-              <div class="card card-hub" data-level="hub" data-node="hub">
-                <div class="card-top"><span class="entity-pill">Hub</span></div>
-                <div class="field-row"><span class="field-label">Uniform title</span><span class="field-value title-main">The elite</span></div>
-              </div>
-            </div>
-            <div class="track track-work">
-              <div class="col-header">Work</div>
-              <div class="card card-work" data-level="work" data-node="work" data-parent="hub a0 a1 a2" data-cord-label="work|written by|contribution|about">
-                <div class="card-top"><span class="entity-pill">Work • por</span></div>
-                <div class="field-row"><span class="field-label">Work title</span><span class="field-value title-main" lang="pt-BR">A elite</span></div>
-                <dl class="card-summary">
-                  <div class="summary-row summary-chips"><dt class="field-label">Contributions</dt><dd class="field-value chips"><span class="chip">Cass, Kiera 1981- <span class="chip-qualifier">main entry</span></span> <span class="chip">Clemente, Cristian</span></dd></div>
-                  <div class="summary-row"><dt class="field-label">Classification</dt><dd class="field-value call-number">808.899282</dd></div>
-                  <div class="summary-row"><dt class="field-label">Genre or form</dt><dd class="field-value">Novels</dd></div>
-                  <div class="summary-row summary-chips"><dt class="field-label">Subjects</dt><dd class="field-value chips"><span class="chip" lang="pt-BR">Literatura infantojuvenil americana</span></dd></div>
-                </dl>
-              </div>
-            </div>
-            <div class="track track-editions">
-              <div class="col-header">Instance</div>
-              <div class="col-header">Items</div>
-              <div class="card card-instance" data-level="instance" data-node="inst" data-parent="work" data-cord-label="edition">
-                <div class="card-top"><span class="entity-pill">Instance • <span lang="pt-BR">21. reimpr.</span></span></div>
-                <div class="instance-body">
-                  <div class="cover-stack card-cover"><img class="cover-picture" src="covers/a-elite.jpg" width="73" height="110" alt=""></div>
-                  <div class="field-list">
-                    <div class="field-row"><span class="field-label">Title</span><span class="field-value title-main" lang="pt-BR">A elite</span></div>
-                    <dl class="card-summary">
-                      <div class="summary-row"><dt class="field-label">Responsibility statement</dt><dd class="field-value" lang="pt-BR">Kiera Cass ; tradução Cristian Clemente</dd></div>
-                      <div class="summary-row"><dt class="field-label">Publication</dt><dd class="field-value">São Paulo : Seguinte, 2015</dd></div>
-                      <div class="summary-row"><dt class="field-label">Edition</dt><dd class="field-value" lang="pt-BR">21. reimpr.</dd></div>
-                      <div class="summary-row"><dt class="field-label">Identifiers</dt><dd class="field-value">9788565765121 (ISBN)</dd></div>
-                      <div class="summary-row"><dt class="field-label">Extent</dt><dd class="field-value">355p. ; 21cm</dd></div>
-                      <div class="summary-row"><dt class="field-label">Series statement</dt><dd class="field-value" lang="pt-BR">A seleção ; 2</dd></div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-              <ul class="items-stack">
-                <li class="items-summary" aria-label="Items by status"><strong>4 items</strong> <span class="signal-count signal-available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg>4 available</span></li>
-                <li class="item-pill signal-available" title="Available" data-item="1" data-parent="inst" data-cord-label="items"><svg class="item-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="item-signal visually-hidden">Available: </span><span class="item-pill-text">JV 808.899 C33</span></li>
-                <li class="item-pill signal-available" title="Available" data-item="2" data-parent="inst"><svg class="item-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="item-signal visually-hidden">Available: </span><span class="item-pill-text">JV 808.899 C33</span></li>
-                <li class="item-pill signal-available" title="Available" data-item="3" data-parent="inst"><svg class="item-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="item-signal visually-hidden">Available: </span><span class="item-pill-text">JV 808.899 C33</span></li>
-                <li class="item-pill signal-available" title="Available" data-item="4" data-parent="inst"><svg class="item-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="item-signal visually-hidden">Available: </span><span class="item-pill-text">JV 808.899 C33</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <figcaption>The cataloging canvas, here with “<span lang="pt-BR">A elite</span>”: three authorities, the Hub, the work, one edition and its four items. On a wide screen, cords link the blocks, and pointing at a block lights everything linked to it. Cover image: Seguinte.</figcaption>
-      </figure>
-    </div>
+    <nav class="shelf" aria-label="Modules">
+      <ul class="books">
+      <li><a class="book tone-circulation" href="#circulation"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circulation"></use></svg></span><span class="book-about">Loans, holds and notices</span><span class="book-name">Circulation</span></a></li>
+      <li><a class="book tone-patrons" href="#patrons"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-patrons"></use></svg></span><span class="book-about">Records, categories and cards</span><span class="book-name">Patrons</span></a></li>
+      <li><a class="book tone-catalog" href="#catalog"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-catalog"></use></svg></span><span class="book-about">Works, instances and items</span><span class="book-name">Catalog</span></a></li>
+      <li><a class="book tone-authorities" href="#authorities"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-authorities"></use></svg></span><span class="book-about">People, organizations and subjects</span><span class="book-name">Authorities</span></a></li>
+      <li><a class="book tone-repository" href="#repository"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-repository"></use></svg></span><span class="book-about">Digital deposits and collections</span><span class="book-name">Repository</span></a></li>
+      <li><a class="book tone-serials" href="#serials"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-serials"></use></svg></span><span class="book-about">Subscriptions and issues</span><span class="book-name">Serials</span></a></li>
+      <li><a class="book tone-acquisitions" href="#acquisitions"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-acquisitions"></use></svg></span><span class="book-about">Suggestions, orders and vendors</span><span class="book-name">Acquisitions</span></a></li>
+      <li><a class="book tone-reports" href="#reports"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reports"></use></svg></span><span class="book-about">Queries and library figures</span><span class="book-name">Reports</span></a></li>
+      <li><a class="book tone-portal" href="#portal"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-portal"></use></svg></span><span class="book-about">News, pages and appearance</span><span class="book-name">Portal</span></a></li>
+      <li><a class="book tone-admin" href="#admin"><span class="book-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-admin"></use></svg></span><span class="book-about">Branches, rules and accounts</span><span class="book-name">Administration</span></a></li>
+      </ul>
+      <div class="board"></div>
+    </nav>
   </div>
 </section>
 
 <section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <h2 id="about-title">A library system in one program</h2>
-    <div class="split">
+  <div class="wrap about">
+    <div>
+      <h2 id="about-title">A library system in one program</h2>
       <div class="prose">
-        <p>Elzevir is a free integrated library system (ILS) for school, public and university libraries. It covers cataloging, circulation, patron records and a public catalog (OPAC), and it speaks the protocols libraries already use: SIP2, Z39.50, SRU and OAI-PMH. It is written in Rust and released under the GNU General Public License, version 3 or later.</p>
-        <p>The catalog is stored as BIBFRAME 2.0, the Library of Congress model that separates a work from its editions and from each copy on the shelf. MARC 21 and UNIMARC records are converted when they are imported and exported. Elzevir keeps its data in an embedded SQLite database and searches it with the Tantivy engine, so there is no database server or search server to install and maintain.</p>
-        <p>Circulation follows Koha. Due dates, fines and the hold queue are tested against the behavior of a real Koha installation, and intentional differences are documented.</p>
+        <p>Elzevir is a free integrated library system (ILS) for school, public, university and special libraries. It covers the work of the desk, the catalog and the office, and speaks the protocols libraries already use. It is written in Rust and released under the GNU General Public License, version 3 or later.</p>
+        <p>The catalog is stored as BIBFRAME 2.0, the Library of Congress model. MARC 21 and UNIMARC records are converted when they are imported and exported. The SQLite database and the Tantivy search engine are inside the program, so there is no database server or search server to install and maintain.</p>
+        <p>Circulation follows Koha. Due dates, fines and the hold queue are tested against the behavior of a real Koha installation, and intentional differences are <a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/known-deviations.md">documented</a>.</p>
       </div>
-      <dl class="facts">
-        <div><dt>License</dt><dd>GPL-3.0-or-later, free of charge</dd></div>
-        <div><dt>Runs on</dt><dd>Windows and Linux, x86-64 and ARM64</dd></div>
-        <div><dt>Record model</dt><dd>BIBFRAME 2.0, with MARC 21 and UNIMARC import and export</dd></div>
-        <div><dt>Storage and search</dt><dd>SQLite and Tantivy, both built in</dd></div>
-        <div><dt>Protocols</dt><dd>SIP2, Z39.50, SRU, OAI-PMH and a REST API</dd></div>
-        <div><dt>Interface</dt><dd>English and Brazilian Portuguese</dd></div>
-        <div><dt>Release status</dt><dd>Alpha (0.1.0)</dd></div>
-      </dl>
     </div>
+    <dl class="card-facts">
+      <div><dt>License</dt><dd>GPL-3.0-or-later, free of charge</dd></div>
+      <div><dt>Runs on</dt><dd>Windows and Linux, x86-64 and ARM64. Macs with Apple chips through the desktop app</dd></div>
+      <div><dt>Record model</dt><dd>BIBFRAME 2.0</dd></div>
+      <div><dt>Import and export</dt><dd>MARC 21, MARCXML, UNIMARC</dd></div>
+      <div><dt>Inside</dt><dd>SQLite and Tantivy</dd></div>
+      <div><dt>Protocols</dt><dd>SIP2, Z39.50, SRU, OAI-PMH and a REST API</dd></div>
+      <div><dt>Interface</dt><dd>English and Brazilian Portuguese</dd></div>
+      <div><dt>Latest release</dt><dd>0.1.0-alpha.5, of 19 December 2026</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="section canvas-band" id="bibframe" aria-labelledby="bibframe-title">
+<section class="section band" id="bibframe" aria-labelledby="bibframe-title">
   <div class="wrap">
     <h2 id="bibframe-title">The catalog is a set of linked records</h2>
-    <p class="prose">BIBFRAME describes a title in parts. The intellectual creation is a Work, each edition of it is an Instance, and each copy the library owns is an Item. Names and subjects are authority records. In Elzevir these are separate records joined by links, and the cataloging screen draws each link as a cord between two blocks. The example is the record shown at the top of this page, which also has a Hub: an optional record that gathers the works sharing a uniform title, such as a novel and its translations.</p>
-    <div class="chain">
-      <div class="block block-auth">
-        <h3>Authorities</h3>
-        <p>Controlled names and subjects. “Cass, Kiera 1981-” is linked to the work as its author, and “<span lang="pt-BR">Literatura infantojuvenil americana</span>” as its subject.</p>
+    <p class="prose">A novel can have several editions, and each edition several copies. BIBFRAME gives each of these its own record, and Elzevir joins them with cords. Correct the title in one place, add an edition to the work it belongs to, and still know which copy is on loan.</p>
+    <figure class="demo">
+      <div class="record" data-nosnippet>
+        <div class="column-heads" aria-hidden="true"><b>Authorities</b><b>Work</b><b>Instance</b><b>Items</b></div>
+        <div class="column authorities">
+          <h3>Authorities</h3>
+          <div class="block is-auth" data-node="auth-1"><div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg><b>Author</b></div><p class="block-name">Assis, Machado de, 1839-1908</p></div>
+          <div class="block is-auth" data-node="auth-2"><div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg><b>Subject</b></div><p class="block-name"><span lang="pt-BR">Ficção brasileira</span></p></div>
+          <div class="block is-auth" data-node="auth-3"><div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-periodo"></use></svg><b>Period</b></div><p class="block-name"><span lang="pt-BR">Brasil -- Império, 1822-1889</span></p></div>
+        </div>
+        <div class="column">
+          <h3>Work</h3>
+          <div class="block is-work" data-node="work-1" data-from="auth-1 auth-2 auth-3">
+            <div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Text"></use></svg><b>Work</b> <span>Portuguese</span></div>
+            <p class="block-name"><span lang="pt-BR">Memórias póstumas de Brás Cubas</span></p>
+            <dl class="fields"><div><dt>Type</dt><dd>Text</dd></div><div><dt>Form</dt><dd>Novel</dd></div><div><dt>Classification</dt><dd>869.3</dd></div><div><dt>Audience</dt><dd>Adult</dd></div><div class="whole"><dt>Summary</dt><dd><span lang="pt-BR">Um defunto autor conta, sem pressa e sem remorso, a própria vida: os amores com Virgília, a política e o emplasto que não chegou a existir.</span></dd></div></dl>
+          </div>
+        </div>
+        <div class="column editions">
+          <h3>Instances and items</h3>
+          <div class="edition">
+            <div class="block is-inst" data-node="inst-1" data-from="work-1">
+              <div class="block-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><b>Instance</b> <span>2nd edition, 2008</span></div>
+              <svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#d9dcd6"/><path d="M32 120V72a28 28 0 0 1 56 0v48z" fill="#2b3a35"/><path d="M46 76h28M46 86h28M46 96h16" stroke="#d9dcd6" stroke-width="2.5"/><path d="M10 120h100" stroke="#2b3a35" stroke-width="3"/><g fill="#1b1b1b" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="138" font-size="9.5">Memórias</text><text x="60" y="149" font-size="9.5">póstumas de</text><text x="60" y="160" font-size="9.5">Brás Cubas</text></g></svg>
+              <p class="block-name"><span lang="pt-BR">Memórias póstumas de Brás Cubas</span></p>
+              <p class="block-by">Machado de Assis</p>
+              <dl class="fields"><div><dt>Publication</dt><dd>São Paulo: Editora Modelo, 2008</dd></div><div><dt>Physical description</dt><dd>240 p. ; 21 cm</dd></div><div><dt>ISBN</dt><dd>9786500000061</dd></div><div><dt>Carrier</dt><dd>Print</dd></div></dl>
+            </div>
+            <ul class="column" aria-label="Items">
+              <li class="count"><b>3 items</b><span class="free">1 available</span><span class="lent">1 on loan</span><span class="transit">1 in transit</span></li>
+              <li class="item free" data-node="item-1" data-from="inst-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Central Library, General collection<br><b>869.3 A848m</b> <i>nº 001213</i></span></li>
+              <li class="item lent" data-node="item-2" data-from="inst-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Central Library, General collection<br><b>869.3 A848m</b> <em>due 01/20/2027</em></span></li>
+              <li class="item transit" data-node="item-3" data-from="inst-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>North Branch, General collection<br><b>869.3 A848m</b> <em>In transit</em></span></li>
+            </ul>
+          </div>
+          <div class="edition">
+            <div class="block is-inst" data-node="inst-2" data-from="work-1"><div class="folded"><svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#4c2b4f"/><g fill="none" stroke="#f3d9b1" stroke-width="3"><path d="M46 122V88a14 14 0 0 1 28 0v34"/><path d="M36 122V88a24 24 0 0 1 48 0v34"/><path d="M26 122V88a34 34 0 0 1 68 0v34"/><path d="M16 122V88a44 44 0 0 1 88 0v34"/></g><g fill="#fbf7ee" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="138" font-size="9.5">Memórias</text><text x="60" y="149" font-size="9.5">póstumas de</text><text x="60" y="160" font-size="9.5">Brás Cubas</text></g></svg><p><small>2019</small><b><span lang="pt-BR">Memórias póstumas de Brás Cubas</span></b><small>Curitiba: Livraria Exemplo</small></p></div></div>
+            <ul class="column" aria-label="Items">
+              <li class="item free" data-node="item-4" data-from="inst-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span><b>1 item</b> <em>1 available</em></span></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <p class="cord cord-auth">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="cord-across" d="M0 35 C50 35 50 65 100 65"/><path class="cord-down" d="M35 0 C35 50 65 50 65 100"/></svg>
-        <span>written by</span><span class="visually-hidden">, </span>
-        <span>about</span>
-      </p>
-      <div class="block block-work">
-        <h3>Work</h3>
-        <p>The intellectual creation. “<span lang="pt-BR">A elite</span>”, the Portuguese translation of “The elite”, carries the title, the contributors, the language and the subjects.</p>
-      </div>
-      <p class="cord">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="cord-across" d="M0 35 C50 35 50 65 100 65"/><path class="cord-down" d="M35 0 C35 50 65 50 65 100"/></svg>
-        <span>edition</span>
-      </p>
-      <div class="block block-inst">
-        <h3>Instance</h3>
-        <p>One edition of the work. This “<span lang="pt-BR">A elite</span>” was published by Seguinte in São Paulo in 2015, with its own ISBN.</p>
-      </div>
-      <p class="cord">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="cord-across" d="M0 35 C50 35 50 65 100 65"/><path class="cord-down" d="M35 0 C35 50 65 50 65 100"/></svg>
-        <span>items</span>
-      </p>
-      <div class="block block-item">
-        <h3>Item</h3>
-        <p>One copy of that edition. Staff see its branch, call number and status: available, on loan, on hold or in transit.</p>
-      </div>
-    </div>
-    <p class="chain-note">Rename an authority once and every linked work shows the new form. Add a new edition to the work it belongs to instead of copying the whole record.</p>
+      <figcaption>A record open in the new interface, with sample data. On a wide screen, point at a block to light everything linked to it.</figcaption>
+    </figure>
+    <dl class="parts">
+      <div><dt class="is-auth"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-authorities"></use></svg>Authorities</dt><dd>Controlled names and subjects, each shared by every work that uses it.</dd></div>
+      <div><dt class="is-work"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Text"></use></svg>Work</dt><dd>The intellectual creation: title, authorship, language and subjects.</dd></div>
+      <div><dt class="is-inst"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg>Instance</dt><dd>One edition of the work, with its publisher, year and ISBN.</dd></div>
+      <div><dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-codigo"></use></svg>Item</dt><dd>One copy on the shelf, with its branch, call number and status.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="section" id="features" aria-labelledby="features-title">
   <div class="wrap">
-    <h2 id="features-title">What Elzevir does</h2>
-    <p class="prose">The lists follow the code on the main branch as of December 2026. Elzevir is in alpha, so “available” means built and tested, not proven by years of use in libraries.</p>
+    <h2 id="features-title">What Elzevir does today</h2>
+    <p class="prose">This list follows the code on 28 December 2026. The version you install is alpha.5, of 19 December, and what came later is marked. Everything here is built and tested, but not proven by years of use in libraries. Some modules start switched off, and the library turns on the ones it wants.</p>
+    <dl class="modules">
+      <div class="tone-circulation" id="circulation">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circulation"></use></svg>Circulation</dt>
+        <dd>Checkout, check-in and renewal, also automatic. Holds with a list of items to pull, and transfers between branches. Fines, lost and damaged items, suspensions, on-site loans and a calendar of closed days. Notices by e-mail, SMS, WhatsApp or Telegram, as each patron prefers.</dd>
+        <dd class="newer"><b>After alpha.5:</b> a cash register with counting and closing, course reserves, interlibrary loan by e-mail or ISO 18626, claims for items the patron says were returned, and a way to record loans while the server is down and send them in later.</dd>
+      </div>
+      <div class="tone-patrons" id="patrons">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-patrons"></use></svg>Patrons</dt>
+        <dd>Patron records with custom fields, guarantors, enrollment renewal, card replacement and printed cards. Duplicates can be merged, and patrons can be imported from a spreadsheet.</dd>
+        <dd class="newer"><b>After alpha.5:</b> statements that a patron owes nothing, for one person or a whole class, changes to many patrons at once, and a library card on the phone.</dd>
+      </div>
+      <div class="tone-catalog" id="catalog">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-catalog"></use></svg>Catalog</dt>
+        <dd>Works, instances and items in BIBFRAME 2.0, edited in blocks. Copy cataloging from Z39.50 and SRU sources, covers, labels, lists and stocktaking. Export to MARC 21, MARCXML, UNIMARC and RDF, and citation formats.</dd>
+        <dd class="newer"><b>After alpha.5:</b> merging of duplicate records, undo, a bin for deleted records, and a map of the relations between works.</dd>
+      </div>
+      <div class="tone-authorities" id="authorities">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-authorities"></use></svg>Authorities</dt>
+        <dd>One record for each person, organization, place and subject, linked to the works that use it. Rename it once and every linked work shows the new form. Duplicates can be found and merged.</dd>
+      </div>
+      <div class="tone-repository" id="repository">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-repository"></use></svg>Repository</dt>
+        <dd>Digital files deposited with the edition they belong to, organized in collections. The library chooses what is public, and earlier versions are kept.</dd>
+      </div>
+      <div class="tone-serials" id="serials">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-serials"></use></svg>Serials</dt>
+        <dd>Subscriptions, prediction of the next issues, receiving, late issues and claims to the vendor, renewal, and routing lists.</dd>
+        <dd class="newer"><b>After alpha.5:</b> changes to many subscriptions at once.</dd>
+      </div>
+      <div class="tone-acquisitions" id="acquisitions">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-acquisitions"></use></svg>Acquisitions</dt>
+        <dd>Purchase suggestions from patrons, vendors, budgets and funds, baskets and orders, receiving, late orders and invoices.</dd>
+        <dd class="newer"><b>After alpha.5:</b> gifts, from the donor to the item on the shelf.</dd>
+      </div>
+      <div class="tone-reports" id="reports">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reports"></use></svg>Reports</dt>
+        <dd>Ready-made reports on circulation, the collection and patrons, and a studio where staff put together their own from blocks.</dd>
+        <dd class="newer"><b>After alpha.5:</b> a new report engine with charts, SQL for those who want it, and reports that run on a schedule and arrive by e-mail.</dd>
+      </div>
+      <div class="tone-portal" id="portal">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-portal"></use></svg>Portal</dt>
+        <dd>The public catalog (OPAC) with search, filters, lists and covers. Patron accounts with holds, self-registration and password recovery. The library writes its news, builds its pages from blocks and picks its colors, without code.</dd>
+      </div>
+      <div class="tone-admin" id="admin">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-admin"></use></svg>Administration</dt>
+        <dd>Branches, circulation rules and staff profiles with fine-grained permissions.</dd>
+        <dd class="newer"><b>After alpha.5:</b> starting profiles for public, school, university and special libraries, groups of branches that share holds and returns, a simulator that explains which loan rule applies, and a switch for each optional module.</dd>
+      </div>
+      <div class="tone-catalog" id="assistant">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ai"></use></svg>AI, if you want it</dt>
+        <dd>Staff can photograph a book and get a draft record, with each field marked as read from the photo or suggested. Nothing is saved until a person approves it. It starts off and needs an AI provider and key of your own.</dd>
+        <dd class="newer"><b>After alpha.5:</b> an assistant that answers questions about the catalog and about how to use Elzevir. It reads and never changes anything, and the patron data in Elzevir is not sent to the provider.</dd>
+      </div>
+      <div class="tone-reports" id="protocols">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg>Protocols</dt>
+        <dd>SIP2 for self-checkout machines, Z39.50 and SRU servers, OAI-PMH for harvesting, and a REST API with an OpenAPI description.</dd>
+      </div>
+      <div class="tone-admin" id="operation">
+        <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-relogio"></use></svg>Operation</dt>
+        <dd>A control panel in the terminal, a desktop app, a background service, backups, a scheduler for routine jobs, and updates.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
 
-    <div class="status-group status-available">
-      <h3><span class="status-mark" aria-hidden="true"></span>Available now</h3>
-      <dl class="ledger">
-        <div>
-          <dt>Cataloging</dt>
-          <dd>BIBFRAME 2.0 records for works, instances and items, with authority records for names and subjects. Editing in blocks, batch changes, and copy cataloging from Z39.50 and SRU sources. Export to MARC 21, MARCXML, UNIMARC and RDF, and citation formats.</dd>
-        </div>
-        <div>
-          <dt>Circulation</dt>
-          <dd>Checkout, check-in and renewal, including automatic renewal. Holds with a list of items to pull. Fines, lost and damaged items, suspensions, on-site loans and transfers between branches. A calendar of closed days. Notices by e-mail, SMS, WhatsApp or Telegram, as each patron prefers.</dd>
-        </div>
-        <div>
-          <dt>Patrons and staff</dt>
-          <dd>Patron records with custom fields, guarantors, enrollment renewal, card replacement and merging of duplicates. Import from a spreadsheet. Staff profiles with fine-grained permissions.</dd>
-        </div>
-        <div>
-          <dt>Public catalog (OPAC)</dt>
-          <dd>Search and record pages. Patron accounts with password recovery, self-registration, and changes to personal details that staff approve.</dd>
-        </div>
-        <div>
-          <dt>Interoperability</dt>
-          <dd>SIP2 for self-checkout machines. Z39.50 and SRU servers. OAI-PMH for harvesting. A REST API with an OpenAPI description.</dd>
-        </div>
-        <div>
-          <dt>Migration and import</dt>
-          <dd>MARC 21, MARCXML and MRK files, and CSV, TSV, XLSX and ODS spreadsheets, with a preview before the import is confirmed. A Koha database dump brings over the collection, patrons, checkouts, holds, patron accounts and settings.</dd>
-        </div>
-        <div>
-          <dt>Operations</dt>
-          <dd>A control panel, a background service, backups, a scheduler for routine jobs, updates, and fixed reports on circulation and the collection.</dd>
-        </div>
+<section class="section band" id="roadmap" aria-label="What comes next">
+  <div class="wrap next">
+    <div>
+      <h2>In development</h2>
+      <dl class="plain-list">
+        <div><dt>A new interface</dt><dd>The shelf of modules, the record screen and the listing on this page. It is designed and not yet in the version you download.</dd></div>
+        <div><dt>More from the AI assistant</dt><dd>Questions about loans and patrons answered inside Elzevir, and operations it proposes and a person confirms.</dd></div>
+        <div><dt>Phone app for staff</dt><dd>Reads barcodes with the camera and keeps stocktaking readings when the Wi-Fi drops between the shelves.</dd></div>
       </dl>
     </div>
-
-    <div class="status-group status-building">
-      <h3><span class="status-mark" aria-hidden="true"></span>In development</h3>
-      <dl class="ledger">
-        <div>
-          <dt>Serials</dt>
-          <dd>Subscriptions, prediction of issues, receiving, late issues and claims, and routing lists.</dd>
-        </div>
-        <div>
-          <dt>Acquisitions</dt>
-          <dd>Purchase suggestions, vendors, budgets and funds, baskets and orders, receiving and invoices.</dd>
-        </div>
-        <div>
-          <dt>Reports</dt>
-          <dd>Reports that staff define themselves, beyond the fixed ones.</dd>
-        </div>
-        <div>
-          <dt>AI assistant</dt>
-          <dd>Help with cataloging from a photo of the book. It proposes a draft, marks each field as read from the photo or suggested, and staff approve the record before it is saved.</dd>
-        </div>
-        <div>
-          <dt>Digital repository</dt>
-          <dd>Digital files deposited with the edition they belong to and shown in the public catalog.</dd>
-        </div>
-        <div>
-          <dt>More for the catalog and OPAC</dt>
-          <dd>Lists, covers, news and custom pages, advanced search, labels and patron cards, and stocktaking of the collection.</dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="status-group status-planned">
-      <h3><span class="status-mark" aria-hidden="true"></span>Planned</h3>
-      <p>These belong to the second roadmap, which is still being written. The list may change.</p>
-      <dl class="ledger">
-        <div>
-          <dt>Consortia</dt>
-          <dd>Several institutions sharing one installation, with an optional larger database for very large catalogs.</dd>
-        </div>
-        <div>
-          <dt>Resource sharing</dt>
-          <dd>Interlibrary loan with the NCIP and ISO 18626 standards.</dd>
-        </div>
-        <div>
-          <dt>Electronic resources and ordering</dt>
-          <dd>Electronic resource management with KBART, and EDIFACT for orders.</dd>
-        </div>
-        <div>
-          <dt>Course reserves and reading clubs</dt>
-          <dd>Reserve shelves for courses, and support for reading clubs.</dd>
-        </div>
+    <div>
+      <h2>Planned</h2>
+      <dl class="plain-list">
+        <div><dt>Recalls and bookings</dt><dd>Ask for a loan back sooner, or book an item for a date.</dd></div>
+        <div><dt>Electronic resources</dt><dd>Agreements, packages and KBART lists, and usage with COUNTER.</dd></div>
+        <div><dt>Orders by EDIFACT</dt><dd>Orders, responses and invoices exchanged with vendors.</dd></div>
+        <div><dt>University libraries</dt><dd>Institutional sign-in, a second factor, and loans by the hour.</dd></div>
+        <div><dt>Point of sale</dt><dd>Sales at the desk, to patrons and to visitors.</dd></div>
+        <div><dt>Permanent archive</dt><dd>Fonds, files and documents beside the catalog.</dd></div>
       </dl>
     </div>
   </div>
@@ -424,281 +463,76 @@
       <li>Correct the records the preview flags.</li>
       <li>Confirm the import.</li>
     </ol>
-    <p class="prose">Elzevir reads MARC 21 in ISO 2709, MARCXML and MRK files, and CSV, TSV, XLSX and ODS spreadsheets. Coming from Koha, one command reads a database dump and brings the collection, patrons and circulation together, and a partial export works too. The <a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/specs/catalog/universal-import.md">import specification</a> has the details.</p>
+    <p class="prose">It reads MARC 21 in ISO 2709, MARCXML and MRK files, and CSV, TSV, XLSX and ODS spreadsheets. From Koha, one command reads a database dump and brings the collection, patrons, loans, holds and settings together. The <a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/specs/catalog/universal-import.md">import specification</a> and the <a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/specs/migration/koha-cutover.md">Koha migration guide</a> have the details.</p>
     <figure class="demo">
-      <div class="catalog-demo demo-listing" data-nosnippet>
-        <details class="family-focus">
-          <summary class="family-row">
-            <span class="compact-work">
-              <span class="compact-work-top"><svg class="row-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <span class="entity-pill">Hub · por</span> <span class="row-class call-number">355 B98</span></span>
-              <strong class="row-title" lang="zh-Latn">Sun zi bing fa</strong>
-              <span class="row-shape">One work, one instance</span>
-              <span class="row-agents"><span class="chip chip-agent"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Bueno, André da Silva</span> <span class="chip chip-agent" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Sunzi, séc. VI A.C.</span> <span class="chip chip-subject" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Ciência militar -- Obras anteriores a 1800</span> <span class="chip chip-subject" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Estratégia militar</span></span>
-            </span>
-            <span class="compact-editions">
-              <span class="compact-instance">
-                <span class="cover-stack compact-cover"><img class="cover-picture" src="covers/a-arte-da-guerra.jpg" width="137" height="200" loading="lazy" alt=""></span>
-                <span class="compact-instance-body">
-                  <span class="compact-instance-head"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <span class="entity-pill">Instance</span> <strong lang="pt-BR">A arte da guerra : os treze capítulos originais</strong></span>
-                  <span class="compact-responsibility"><span lang="pt-BR">Sun Tzu ; tradução e adaptação de André da Silva Bueno</span></span>
-                  <span class="compact-meta"><span><strong>Imprint:</strong> São Paulo : Jardim dos Livros, 2007</span> <span><strong>Physical:</strong> 125, [2] p. ; 22 cm</span></span>
-                  <span class="compact-meta"><span><strong>ISBN:</strong> <span class="mono">9788560018000</span></span> <span><strong>Carrier:</strong> Text</span></span>
-                </span>
-                <span class="compact-items">
-                  <span class="items-summary"><strong>1 item</strong> <span class="signal-count signal-available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg>1 available</span></span>
-                  <span class="compact-pill-row"><span class="compact-pill signal-available" title="Available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="visually-hidden">Available: </span><span class="compact-pill-text">355 B98</span></span></span>
-                </span>
-              </span>
-            </span>
-          </summary>
-          <div class="family-grid">
-            <div class="track track-auth">
-              <div class="col-header">Authorities</div>
-              <div class="card card-auth" data-level="auth" data-node="a0">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Agent</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value">Bueno, André da Silva</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a1">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Agent</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Sunzi, séc. VI A.C.</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a2">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Subject</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Ciência militar -- Obras anteriores a 1800</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a3">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Subject</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Estratégia militar</span></div>
-              </div>
-            </div>
-            <div class="track track-hub">
-              <div class="col-header">Hub</div>
-              <div class="card card-hub" data-level="hub" data-node="hub">
-                <div class="card-top"><span class="entity-pill">Hub</span></div>
-                <div class="field-row"><span class="field-label">Uniform title</span><span class="field-value title-main" lang="zh-Latn">Sun zi bing fa</span></div>
-              </div>
-            </div>
-            <div class="track track-work">
-              <div class="col-header">Work</div>
-              <div class="card card-work" data-level="work" data-node="work" data-parent="hub a0 a1 a2 a3" data-cord-label="work|written by|contribution|about|about">
-                <div class="card-top"><span class="entity-pill">Work • por</span></div>
-                <div class="field-row"><span class="field-label">Work title</span><span class="field-value title-main" lang="pt-BR">A arte da guerra : os treze capítulos originais</span></div>
-                <dl class="card-summary">
-                  <div class="summary-row summary-chips"><dt class="field-label">Contributions</dt><dd class="field-value chips"><span class="chip">Bueno, André da Silva <span class="chip-qualifier">main entry</span></span> <span class="chip" lang="pt-BR">Sunzi, séc. VI A.C.</span></dd></div>
-                  <div class="summary-row"><dt class="field-label">Classification</dt><dd class="field-value call-number">355</dd></div>
-                  <div class="summary-row summary-chips"><dt class="field-label">Subjects</dt><dd class="field-value chips"><span class="chip" lang="pt-BR">Ciência militar -- Obras anteriores a 1800</span> <span class="chip" lang="pt-BR">Estratégia militar</span></dd></div>
-                </dl>
-              </div>
-            </div>
-            <div class="track track-editions">
-              <div class="col-header">Instance</div>
-              <div class="col-header">Items</div>
-              <div class="card card-instance" data-level="instance" data-node="inst" data-parent="work" data-cord-label="edition">
-                <div class="card-top"><span class="entity-pill">Instance</span></div>
-                <div class="instance-body">
-                  <div class="cover-stack card-cover"><img class="cover-picture" src="covers/a-arte-da-guerra.jpg" width="137" height="200" loading="lazy" alt=""></div>
-                  <div class="field-list">
-                    <div class="field-row"><span class="field-label">Title</span><span class="field-value title-main" lang="pt-BR">A arte da guerra : os treze capítulos originais</span></div>
-                    <dl class="card-summary">
-                      <div class="summary-row"><dt class="field-label">Responsibility statement</dt><dd class="field-value" lang="pt-BR">Sun Tzu ; tradução e adaptação de André da Silva Bueno</dd></div>
-                      <div class="summary-row"><dt class="field-label">Publication</dt><dd class="field-value">São Paulo : Jardim dos Livros, 2007</dd></div>
-                      <div class="summary-row"><dt class="field-label">Identifiers</dt><dd class="field-value">9788560018000 (ISBN)</dd></div>
-                      <div class="summary-row"><dt class="field-label">Extent</dt><dd class="field-value">125, [2] p. ; 22 cm</dd></div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-              <ul class="items-stack">
-                <li class="items-summary" aria-label="Items by status"><strong>1 item</strong> <span class="signal-count signal-available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg>1 available</span></li>
-                <li class="item-pill signal-available" title="Available" data-item="1" data-parent="inst" data-cord-label="items"><svg class="item-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="item-signal visually-hidden">Available: </span><span class="item-pill-text">355 B98</span></li>
-              </ul>
-            </div>
+      <div class="listing" data-nosnippet>
+        <article class="row">
+          <div class="row-work">
+            <p class="row-top"><b><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Text"></use></svg>Text</b><span>Portuguese</span><span>869.3</span></p>
+            <p class="row-title"><span lang="pt-BR">O alienista</span></p>
+            <dl><div><dt>Form</dt><dd>Novella</dd></div><div><dt>Audience</dt><dd>Young adult</dd></div></dl>
+            <p class="tags"><span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg>Machado de Assis</span><span class="tag subject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg><span lang="pt-BR">Ficção brasileira</span></span><span class="tag subject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg><span lang="pt-BR">Loucura</span></span></p>
           </div>
-        </details>
-        <details class="family-focus">
-          <summary class="family-row">
-            <span class="compact-work">
-              <span class="compact-work-top"><svg class="row-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <span class="entity-pill">Hub · por</span> <span class="row-class call-number">JV 808.899 C11</span></span>
-              <strong class="row-title">The darkest hour</strong>
-              <span class="row-meta"><span><strong>Form:</strong> Fiction</span> <span><strong>Audience:</strong> juvenile</span></span>
-              <span class="row-shape">One work, one instance</span>
-              <span class="row-agents"><span class="chip chip-agent"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Cabot, Meg, 1967-</span> <span class="chip chip-subject" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Literatura infantojuvenil</span></span>
-            </span>
-            <span class="compact-editions">
-              <span class="compact-instance">
-                <span class="cover-stack compact-cover"><img class="cover-picture" src="covers/a-hora-mais-sombria.jpg" width="71" height="110" loading="lazy" alt=""></span>
-                <span class="compact-instance-body">
-                  <span class="compact-instance-head"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <span class="entity-pill">Instance</span> <strong lang="pt-BR">A hora mais sombria 4</strong> <span class="muted"><span lang="pt-BR">7. ed</span></span></span>
-                  <span class="compact-responsibility"><span lang="pt-BR">Meg Cabot ; tradução: Alves Calado</span></span>
-                  <span class="compact-meta"><span><strong>Imprint:</strong> Rio de Janeiro : Galera Record, 2010</span> <span><strong>Physical:</strong> 271 p. ; 21 cm</span></span>
-                  <span class="compact-meta"><span><strong>ISBN:</strong> <span class="mono">9788501073471</span></span> <span><strong>Carrier:</strong> Text</span></span>
-                  <span class="compact-meta"><span><strong>Series:</strong> <span lang="pt-BR">A mediadora ; 4</span></span></span>
-                </span>
-                <span class="compact-items">
-                  <span class="items-summary"><strong>1 item</strong> <span class="signal-count signal-available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg>1 available</span></span>
-                  <span class="compact-pill-row"><span class="compact-pill signal-available" title="Available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="visually-hidden">Available: </span><span class="compact-pill-text">JV 808.899 C11</span></span></span>
-                </span>
-              </span>
-            </span>
-          </summary>
-          <div class="family-grid">
-            <div class="track track-auth">
-              <div class="col-header">Authorities</div>
-              <div class="card card-auth" data-level="auth" data-node="a0">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Agent</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value">Cabot, Meg, 1967-</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a1">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Subject</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Literatura infantojuvenil</span></div>
-              </div>
+          <div class="row-edition">
+            <svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#2f6b4f"/><path d="M14 118V70h92v48z" fill="#f4efe1"/><path d="M8 70 60 42l52 28z" fill="#1d4633"/><path d="M24 80h11v14H24zM42 80h11v14H42zM60 80h11v14H60zM78 80h11v14H78zM52 100h16v18H52z" fill="#2f6b4f"/><g fill="#fbf7ee" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="142" font-size="11.5">O alienista</text></g></svg>
+            <div>
+              <p class="row-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span lang="pt-BR">O alienista</span></p>
+              <p class="row-by"><span lang="pt-BR">Machado de Assis</span></p>
+              <dl><div><dt>Publication</dt><dd>Curitiba: Livraria Exemplo, 2011</dd></div><div><dt>Physical</dt><dd><span lang="pt-BR">96 p. ; 18 cm</span></dd></div><div><dt>ISBN</dt><dd>9786500000085</dd></div><div><dt>Carrier</dt><dd>Print</dd></div></dl>
             </div>
-            <div class="track track-hub">
-              <div class="col-header">Hub</div>
-              <div class="card card-hub" data-level="hub" data-node="hub">
-                <div class="card-top"><span class="entity-pill">Hub</span></div>
-                <div class="field-row"><span class="field-label">Uniform title</span><span class="field-value title-main">The darkest hour</span></div>
-              </div>
-            </div>
-            <div class="track track-work">
-              <div class="col-header">Work</div>
-              <div class="card card-work" data-level="work" data-node="work" data-parent="hub a0 a1" data-cord-label="work|written by|about">
-                <div class="card-top"><span class="entity-pill">Work • por</span></div>
-                <div class="field-row"><span class="field-label">Work title</span><span class="field-value title-main" lang="pt-BR">A hora mais sombria 4</span></div>
-                <dl class="card-summary">
-                  <div class="summary-row summary-chips"><dt class="field-label">Contributions</dt><dd class="field-value chips"><span class="chip">Cabot, Meg, 1967- <span class="chip-qualifier">main entry</span></span></dd></div>
-                  <div class="summary-row"><dt class="field-label">Classification</dt><dd class="field-value call-number">82-93</dd></div>
-                  <div class="summary-row summary-chips"><dt class="field-label">Subjects</dt><dd class="field-value chips"><span class="chip" lang="pt-BR">Literatura infantojuvenil</span></dd></div>
-                </dl>
-              </div>
-            </div>
-            <div class="track track-editions">
-              <div class="col-header">Instance</div>
-              <div class="col-header">Items</div>
-              <div class="card card-instance" data-level="instance" data-node="inst" data-parent="work" data-cord-label="edition">
-                <div class="card-top"><span class="entity-pill">Instance • <span lang="pt-BR">7. ed</span></span></div>
-                <div class="instance-body">
-                  <div class="cover-stack card-cover"><img class="cover-picture" src="covers/a-hora-mais-sombria.jpg" width="71" height="110" loading="lazy" alt=""></div>
-                  <div class="field-list">
-                    <div class="field-row"><span class="field-label">Title</span><span class="field-value title-main" lang="pt-BR">A hora mais sombria 4</span></div>
-                    <dl class="card-summary">
-                      <div class="summary-row"><dt class="field-label">Responsibility statement</dt><dd class="field-value" lang="pt-BR">Meg Cabot ; tradução: Alves Calado</dd></div>
-                      <div class="summary-row"><dt class="field-label">Publication</dt><dd class="field-value">Rio de Janeiro : Galera Record, 2010</dd></div>
-                      <div class="summary-row"><dt class="field-label">Edition</dt><dd class="field-value" lang="pt-BR">7. ed</dd></div>
-                      <div class="summary-row"><dt class="field-label">Identifiers</dt><dd class="field-value">9788501073471 (ISBN)</dd></div>
-                      <div class="summary-row"><dt class="field-label">Extent</dt><dd class="field-value">271 p. ; 21 cm</dd></div>
-                      <div class="summary-row"><dt class="field-label">Series statement</dt><dd class="field-value" lang="pt-BR">A mediadora ; 4</dd></div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-              <ul class="items-stack">
-                <li class="items-summary" aria-label="Items by status"><strong>1 item</strong> <span class="signal-count signal-available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg>1 available</span></li>
-                <li class="item-pill signal-available" title="Available" data-item="1" data-parent="inst" data-cord-label="items"><svg class="item-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="item-signal visually-hidden">Available: </span><span class="item-pill-text">JV 808.899 C11</span></li>
-              </ul>
-            </div>
+            <ul class="row-items" aria-label="Items">
+              <li class="count"><b>2 items</b><span class="free">2 available</span></li>
+              <li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Central Library, General collection<br><b>869.3 A848a</b> <i>nº 001217</i></span></li><li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Print"></use></svg><span>Central Library, General collection<br><b>869.3 A848a</b> <i>nº 001218</i></span></li>
+            </ul>
           </div>
-        </details>
-        <details class="family-focus">
-          <summary class="family-row">
-            <span class="compact-work">
-              <span class="compact-work-top"><svg class="row-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <span class="entity-pill">Work · por</span> <span class="row-class call-number">614.5 S59</span></span>
-              <strong class="row-title" lang="pt-BR">A influenza espanhola e a cidade planejada</strong>
-              <span class="row-agents"><span class="chip chip-agent"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Silveira, Anny Jackeline Torres</span> <span class="chip chip-agent" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-organization"></use></svg>Brasil Coordenação do Aperfeiçoamento de Pessoal de Nível Superior</span> <span class="chip chip-agent" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-organization"></use></svg>Fundação de Amparo à Pesquisa do Estado de Minas Gerais</span> <span class="chip chip-subject" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Gripe Espanhola, 1918-1919 -- Belo Horizonte (MG) -- História</span> <span class="chip chip-subject" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Saúde pública -- Belo Horizonte (MG) -- História</span> <span class="chip chip-subject" lang="pt-BR"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-place"></use></svg>Belo Horizonte (MG) -- História</span></span>
-            </span>
-            <span class="compact-editions">
-              <span class="compact-instance">
-                <span class="cover-stack compact-cover"><img class="cover-picture" src="covers/a-influenza-espanhola.jpg" width="140" height="197" loading="lazy" alt=""></span>
-                <span class="compact-instance-body">
-                  <span class="compact-instance-head"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <span class="entity-pill">Instance</span> <strong lang="pt-BR">A influenza espanhola e a cidade planejada : Belo Horizonte, 1918</strong></span>
-                  <span class="compact-responsibility">Anny Jackeline Torres Silveira</span>
-                  <span class="compact-meta"><span><strong>Imprint:</strong> Belo Horizonte ; Brasília : Argvmentvm : CAPES, 2007</span> <span><strong>Physical:</strong> 302p. ; 21cm</span></span>
-                  <span class="compact-meta"><span><strong>ISBN:</strong> <span class="mono">9788598885254</span></span> <span><strong>Carrier:</strong> Text</span></span>
-                  <span class="compact-meta"><span><strong>Series:</strong> (Scientia UFMG)</span></span>
-                </span>
-                <span class="compact-items">
-                  <span class="items-summary"><strong>1 item</strong> <span class="signal-count signal-available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg>1 available</span></span>
-                  <span class="compact-pill-row"><span class="compact-pill signal-available" title="Available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="visually-hidden">Available: </span><span class="compact-pill-text">614.5 S59</span></span></span>
-                </span>
-              </span>
-            </span>
-          </summary>
-          <div class="family-grid no-hub">
-            <div class="track track-auth">
-              <div class="col-header">Authorities</div>
-              <div class="card card-auth" data-level="auth" data-node="a0">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-person"></use></svg>Agent</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value">Silveira, Anny Jackeline Torres</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a1">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-organization"></use></svg>Agent</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Brasil Coordenação do Aperfeiçoamento de Pessoal de Nível Superior</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a2">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-agent-organization"></use></svg>Agent</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Fundação de Amparo à Pesquisa do Estado de Minas Gerais</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a3">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Subject</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Gripe Espanhola, 1918-1919 -- Belo Horizonte (MG) -- História</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a4">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-topic"></use></svg>Subject</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Saúde pública -- Belo Horizonte (MG) -- História</span></div>
-              </div>
-              <div class="card card-auth" data-level="auth" data-node="a5">
-                <div class="card-top"><span class="entity-pill"><svg class="badge-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-subject-place"></use></svg>Subject</span></div>
-                <div class="field-row"><span class="field-label">Authorized name</span><span class="field-value" lang="pt-BR">Belo Horizonte (MG) -- História</span></div>
-              </div>
-            </div>
-            <div class="track track-hub">
-              <div class="col-header">Hub</div>
-            </div>
-            <div class="track track-work">
-              <div class="col-header">Work</div>
-              <div class="card card-work" data-level="work" data-node="work" data-parent="a0 a1 a2 a3 a4 a5" data-cord-label="written by|contribution|contribution|about|about|about">
-                <div class="card-top"><span class="entity-pill">Work • por</span></div>
-                <div class="field-row"><span class="field-label">Work title</span><span class="field-value title-main" lang="pt-BR">A influenza espanhola e a cidade planejada</span></div>
-                <dl class="card-summary">
-                  <div class="summary-row summary-chips"><dt class="field-label">Contributions</dt><dd class="field-value chips"><span class="chip">Silveira, Anny Jackeline Torres <span class="chip-qualifier">main entry</span></span> <span class="chip" lang="pt-BR">Brasil Coordenação do Aperfeiçoamento de Pessoal de Nível Superior</span> <span class="chip" lang="pt-BR">Fundação de Amparo à Pesquisa do Estado de Minas Gerais</span></dd></div>
-                  <div class="summary-row"><dt class="field-label">Classification</dt><dd class="field-value call-number">614.518098151</dd></div>
-                  <div class="summary-row summary-chips"><dt class="field-label">Subjects</dt><dd class="field-value chips"><span class="chip" lang="pt-BR">Gripe Espanhola, 1918-1919 -- Belo Horizonte (MG) -- História</span> <span class="chip" lang="pt-BR">Saúde pública -- Belo Horizonte (MG) -- História</span> <span class="chip" lang="pt-BR">Belo Horizonte (MG) -- História</span></dd></div>
-                </dl>
-              </div>
-            </div>
-            <div class="track track-editions">
-              <div class="col-header">Instance</div>
-              <div class="col-header">Items</div>
-              <div class="card card-instance" data-level="instance" data-node="inst" data-parent="work" data-cord-label="edition">
-                <div class="card-top"><span class="entity-pill">Instance</span></div>
-                <div class="instance-body">
-                  <div class="cover-stack card-cover"><img class="cover-picture" src="covers/a-influenza-espanhola.jpg" width="140" height="197" loading="lazy" alt=""></div>
-                  <div class="field-list">
-                    <div class="field-row"><span class="field-label">Title</span><span class="field-value title-main" lang="pt-BR">A influenza espanhola e a cidade planejada : Belo Horizonte, 1918</span></div>
-                    <dl class="card-summary">
-                      <div class="summary-row"><dt class="field-label">Responsibility statement</dt><dd class="field-value">Anny Jackeline Torres Silveira</dd></div>
-                      <div class="summary-row"><dt class="field-label">Publication</dt><dd class="field-value">Belo Horizonte ; Brasília : Argvmentvm : CAPES, 2007</dd></div>
-                      <div class="summary-row"><dt class="field-label">Identifiers</dt><dd class="field-value">9788598885254 (ISBN)</dd></div>
-                      <div class="summary-row"><dt class="field-label">Extent</dt><dd class="field-value">302p. ; 21cm</dd></div>
-                      <div class="summary-row"><dt class="field-label">Series statement</dt><dd class="field-value">(Scientia UFMG)</dd></div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-              <ul class="items-stack">
-                <li class="items-summary" aria-label="Items by status"><strong>1 item</strong> <span class="signal-count signal-available"><svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg>1 available</span></li>
-                <li class="item-pill signal-available" title="Available" data-item="1" data-parent="inst" data-cord-label="items"><svg class="item-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-content-text"></use></svg> <svg class="signal-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-status-available"></use></svg> <span class="item-signal visually-hidden">Available: </span><span class="item-pill-text">614.5 S59</span></li>
-              </ul>
-            </div>
+        </article>
+        <article class="row">
+          <div class="row-work">
+            <p class="row-top"><b><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-MovingImage"></use></svg>Moving image</b><span>Portuguese</span><span>791.43</span></p>
+            <p class="row-title"><span lang="pt-BR">Missa do galo: curta-metragem</span></p>
+            <dl><div><dt>Form</dt><dd>Fiction film</dd></div><div><dt>Audience</dt><dd>Adult</dd></div></dl>
+            <p class="tags"><span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg>Inês Prado</span><span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg>Machado de Assis</span><span class="tag subject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg><span lang="pt-BR">Contos brasileiros</span></span></p>
           </div>
-        </details>
+          <div class="row-edition">
+            <svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#141414"/><path d="M52 118V82h16v36z" fill="#ece7dc"/><path d="M60 44c10 14 10 22 0 30-10-8-10-16 0-30z" fill="#f2c879"/><path d="M60 82V72" stroke="#ece7dc" stroke-width="2"/><g fill="#fbf7ee" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="142" font-size="11.5">Missa do galo</text></g></svg>
+            <div>
+              <p class="row-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Disc"></use></svg><span lang="pt-BR">Missa do galo: curta-metragem</span></p>
+              <p class="row-by"><span lang="pt-BR">direção de Inês Prado</span></p>
+              <dl><div><dt>Publication</dt><dd>Rio de Janeiro: Filmes Modelo, 2006</dd></div><div><dt>Physical</dt><dd><span lang="pt-BR">1 disco (22 min) : son., color. ; 12 cm</span></dd></div><div><dt>Carrier</dt><dd>Disc</dd></div></dl>
+            </div>
+            <ul class="row-items" aria-label="Items">
+              <li class="count"><b>1 item</b><span class="free">1 available</span></li>
+              <li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Disc"></use></svg><span>Central Library, Audiovisual<br><b>DVD 791.43 M678</b> <i>nº 001222</i></span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="row">
+          <div class="row-work">
+            <p class="row-top"><b><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Text"></use></svg>Text</b><span>Portuguese</span><span>869.3</span></p>
+            <p class="row-title"><span lang="pt-BR">Contos para ler com os dedos</span></p>
+            <dl><div><dt>Form</dt><dd>Short stories</dd></div><div><dt>Audience</dt><dd>Braille readers</dd></div></dl>
+            <p class="tags"><span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg>Machado de Assis</span><span class="tag subject"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-assunto"></use></svg><span lang="pt-BR">Contos brasileiros</span></span></p>
+          </div>
+          <div class="row-edition">
+            <svg class="cover" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><rect width="120" height="180" fill="#3a3f6b"/><g fill="#fff"><circle cx="30" cy="56" r="5"/><circle cx="30" cy="72" r="5"/><circle cx="46" cy="56" r="5"/><circle cx="70" cy="56" r="5"/><circle cx="86" cy="72" r="5"/><circle cx="70" cy="88" r="5"/><circle cx="30" cy="104" r="5"/><circle cx="46" cy="104" r="5"/><circle cx="70" cy="104" r="5"/><circle cx="86" cy="104" r="5"/><circle cx="46" cy="88" r="5"/></g><g fill="#fbf7ee" font-family="Libre Caslon Text, serif" text-anchor="middle"><text x="60" y="20" font-size="7">Machado de Assis</text><text x="60" y="142" font-size="11.5">Contos para ler</text><text x="60" y="155" font-size="11.5">com os dedos</text></g></svg>
+            <div>
+              <p class="row-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Tactile"></use></svg><span lang="pt-BR">Contos para ler com os dedos</span></p>
+              <p class="row-by"><span lang="pt-BR">Machado de Assis</span></p>
+              <dl><div><dt>Publication</dt><dd>São Paulo: Editora Modelo, 2012</dd></div><div><dt>Physical</dt><dd><span lang="pt-BR">2 v. em braile ; 30 cm</span></dd></div><div><dt>ISBN</dt><dd>9786500000108</dd></div><div><dt>Carrier</dt><dd>Tactile</dd></div></dl>
+            </div>
+            <ul class="row-items" aria-label="Items">
+              <li class="count"><b>2 items</b><span class="free">2 available</span></li>
+              <li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Tactile"></use></svg><span>Central Library, General collection<br><b>B 869.3 A848c v.1</b> <i>nº 001229</i></span></li><li class="item free"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Tactile"></use></svg><span>Central Library, General collection<br><b>B 869.3 A848c v.2</b> <i>nº 001230</i></span></li>
+            </ul>
+          </div>
+        </article>
       </div>
-      <figcaption>The catalog listing in the staff area, with three records. Select a row to open its cataloging canvas. Cover images: Jardim dos Livros, Galera Record and Argvmentvm.</figcaption>
+      <figcaption>The catalog listing in the new interface, with sample data: a book, a film and a braille edition.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="section" id="install" aria-labelledby="install-title">
+<section class="section band" id="install" aria-labelledby="install-title">
   <div class="wrap">
     <h2 id="install-title">Install on Windows or Linux</h2>
     <p class="prose">The installer downloads the latest release, checks its SHA-256 sum and adds the <code>elzevir</code> command to your path.</p>
@@ -722,23 +556,24 @@ if (Test-Path $script) { powershell -NoProfile -ExecutionPolicy Bypass -File $sc
       <p class="visually-hidden" role="status"></p>
     </div>
     <div class="prose after-commands">
-      <p>Then run <code>elzevir</code>. In the panel, open Settings and choose Set up library to name the library and create the administrator. Open Service and choose Start. The catalog is served to your browser and keeps running after you close the panel.</p>
-      <ul class="links">
-        <li><a href="https://github.com/PauloFBaldiFH/Elzevir/releases">All releases</a></li>
-        <li><a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/operations.md">Operations guide</a></li>
-        <li><a href="https://github.com/PauloFBaldiFH/Elzevir/tree/main/docs">Documentation</a></li>
-      </ul>
+      <p>Then run <code>elzevir</code>. In the panel, open Settings and choose Set up library to name the library and create the administrator. Open Service and choose Start. The catalog is served to your browser and keeps running after you close the panel. To look around first with simulated data, run <code>elzevir panel --demo</code>.</p>
+      <p>If you prefer a window to a terminal, the <a href="https://github.com/PauloFBaldiFH/Elzevir/releases">releases page</a> has a desktop app for Windows, Linux and Macs with Apple chips. It is not signed yet, so Windows and macOS warn you the first time you open it.</p>
     </div>
+    <ul class="links">
+      <li><a href="https://github.com/PauloFBaldiFH/Elzevir/releases">All releases</a></li>
+      <li><a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/docs/operations.md">Operations guide</a></li>
+      <li><a href="https://github.com/PauloFBaldiFH/Elzevir/tree/main/docs">Documentation</a></li>
+    </ul>
   </div>
 </section>
 
 <section class="section" id="koha" aria-labelledby="koha-title">
   <div class="wrap">
     <h2 id="koha-title">Elzevir and Koha</h2>
-    <p class="prose">Koha is the open-source library system that many libraries already run. It has been in production since 2000 and has modules for the whole of a library's work, from cataloging to serials and acquisitions. Elzevir takes Koha as its reference for circulation and tests against it, and differs in the record model, the installation and the interface.</p>
+    <p class="prose">Koha is the open-source library system that many libraries already run, in production since 2000. Elzevir takes it as the reference for circulation and tests against it, and differs in the record model, the installation and the interface.</p>
     <div class="table-scroll" role="region" aria-labelledby="koha-title" tabindex="0">
       <table>
-        <caption>Elzevir compared with Koha</caption>
+        <caption class="visually-hidden">Elzevir compared with Koha</caption>
         <thead>
           <tr><td></td><th scope="col">Elzevir</th><th scope="col">Koha</th></tr>
         </thead>
@@ -748,24 +583,24 @@ if (Test-Path $script) { powershell -NoProfile -ExecutionPolicy Bypass -File $sc
           <tr><th scope="row">Search</th><td>Tantivy, built into the program</td><td>Zebra or Elasticsearch</td></tr>
           <tr><th scope="row">Runs on</th><td>Windows or Linux, as one program</td><td>A Linux server</td></tr>
           <tr><th scope="row">Written in</th><td>Rust</td><td>Perl</td></tr>
-          <tr><th scope="row">Settings</th><td>One typed configuration file and the settings screens</td><td>System preferences in the staff interface</td></tr>
-          <tr><th scope="row">Modules</th><td>Cataloging, circulation, patrons, OPAC and protocols. Serials and acquisitions are in development</td><td>Cataloging, circulation, patrons, OPAC, serials, acquisitions, reports and more</td></tr>
+          <tr><th scope="row">Settings</th><td>Settings screens, and one configuration file for the installation</td><td>System preferences in the staff interface</td></tr>
+          <tr><th scope="row">Modules</th><td>Cataloging, circulation, patrons, OPAC, serials, acquisitions, reports and a digital repository</td><td>Cataloging, circulation, patrons, OPAC, serials, acquisitions, reports, electronic resources and more</td></tr>
           <tr><th scope="row">Maturity</th><td>Alpha</td><td>In production since 2000</td></tr>
           <tr><th scope="row">License</th><td>GPL, version 3 or later</td><td>GPL, version 3 or later</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="prose table-note">Choose Koha today if you need a mature system with serials, acquisitions and a large community behind it. Look at Elzevir if you want a BIBFRAME catalog and an installation with no servers to administer, and you can work with alpha software.</p>
+    <p class="prose">Choose Koha today if you need a system proven by years of use, with a large community behind it. Look at Elzevir if you want a BIBFRAME catalog and an installation with no servers to administer, and you can work with alpha software.</p>
   </div>
 </section>
 
-<section class="section" id="faq" aria-labelledby="faq-title">
+<section class="section band" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <h2 id="faq-title">Questions</h2>
     <div class="faq">
       <div>
         <h3>What is Elzevir?</h3>
-        <p>Elzevir is a free, open-source integrated library system. Libraries use it to catalog their collection, lend items, manage patrons and publish an online catalog. It stores records as BIBFRAME 2.0 and runs as a single program on Windows or Linux.</p>
+        <p>Elzevir is a free, open-source integrated library system. Libraries use it to catalog their collection, lend items, manage patrons, subscriptions and purchases, and publish an online catalog. It stores records as BIBFRAME 2.0 and runs as a single program.</p>
       </div>
       <div>
         <h3>Is Elzevir free?</h3>
@@ -773,11 +608,11 @@ if (Test-Path $script) { powershell -NoProfile -ExecutionPolicy Bypass -File $sc
       </div>
       <div>
         <h3>Is Elzevir ready for production?</h3>
-        <p>Not yet. Elzevir is in alpha. Cataloging, circulation, patron records and the public catalog are built and tested, but the software has not been through long use in libraries. Test it with a copy of your catalog first.</p>
+        <p>Not yet. Elzevir is in alpha. Its modules are built and tested, but the software has not been through long use in libraries. Test it with a copy of your catalog first.</p>
       </div>
       <div>
         <h3>Can I move from Koha to Elzevir?</h3>
-        <p>Yes. Elzevir reads a Koha database dump and brings over the collection, patrons, checkouts, holds, patron accounts and settings with one command. Its due dates, fines and hold queue are tested against Koha, so they behave the same way.</p>
+        <p>Yes. Elzevir reads a Koha database dump and brings over the collection, patrons, checkouts, holds, patron accounts and settings with one command. Due dates, fines and the hold queue are tested against Koha, and the intentional differences are documented.</p>
       </div>
       <div>
         <h3>Does Elzevir work with MARC records?</h3>
@@ -785,7 +620,11 @@ if (Test-Path $script) { powershell -NoProfile -ExecutionPolicy Bypass -File $sc
       </div>
       <div>
         <h3>What do I need to run Elzevir?</h3>
-        <p>A computer with Windows or Linux. The database and the search engine are built into the program, so there is nothing else to install. Staff and patrons use Elzevir from a web browser.</p>
+        <p>A computer with Windows or Linux, or a Mac with an Apple chip for the desktop app. The database and the search engine are built into the program. Staff and patrons use Elzevir from a web browser.</p>
+      </div>
+      <div>
+        <h3>Does Elzevir use artificial intelligence?</h3>
+        <p>Only if the library wants it. The AI functions start off and need a provider and a key of your own. They draft records from photos for staff to approve and answer questions about the catalog. The patron data in Elzevir is not sent to the provider.</p>
       </div>
       <div>
         <h3>Which languages does Elzevir support?</h3>
@@ -808,9 +647,10 @@ if (Test-Path $script) { powershell -NoProfile -ExecutionPolicy Bypass -File $sc
       <li><a href="https://github.com/PauloFBaldiFH/Elzevir">Source code</a></li>
       <li><a href="https://github.com/PauloFBaldiFH/Elzevir/tree/main/docs">Documentation</a></li>
       <li><a href="https://github.com/PauloFBaldiFH/Elzevir/releases">Releases</a></li>
+      <li><a href="https://github.com/PauloFBaldiFH/Elzevir/blob/main/PRIVACY.md">Privacy</a></li>
       <li><a href="pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a></li>
     </ul>
-    <p>Page updated on <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p>Page updated on <time datetime="2026-12-28">28 December 2026</time>.</p>
   </div>
 </footer>
 </body>
