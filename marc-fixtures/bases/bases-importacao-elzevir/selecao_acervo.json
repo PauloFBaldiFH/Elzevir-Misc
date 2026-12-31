@@ -25,8 +25,6 @@
     ],
     "fora_do_escopo": [
       "datasets/5kItems/circulate.tsv",
-      "datasets/5kItems/logins.tsv",
-      "datasets/5kItems/names.tsv",
       "datasets/5kItems/notes.tsv",
       "datasets/5kItems/notifications.tsv",
       "datasets/5kItems/perms.tsv",
@@ -53,8 +51,6 @@
       "datasets/cornell/locLibraries.tsv",
       "datasets/cornell/locNameCode.tsv",
       "datasets/cornell/locations.tsv",
-      "datasets/cornell/logins.tsv",
-      "datasets/cornell/names.tsv",
       "datasets/cornell/notes.tsv",
       "datasets/cornell/notifications.tsv",
       "datasets/cornell/perms.tsv",

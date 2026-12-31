@@ -63,18 +63,6 @@
           "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/instances.tsv"
         },
         {
-          "arquivo": "02-folio/datasets/5kItems/logins.tsv",
-          "bytes": 230,
-          "sha256": "00b25dbc1f088afdf1e74bdc0116bb52c92b13eae73a439fe502fdd9d8e241cd",
-          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/logins.tsv"
-        },
-        {
-          "arquivo": "02-folio/datasets/5kItems/names.tsv",
-          "bytes": 85897,
-          "sha256": "bccc9fd8d16435de99d08656c92feca8aef3abb26fc9d15a05985c1cae0e5b83",
-          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/5kItems/names.tsv"
-        },
-        {
           "arquivo": "02-folio/datasets/5kItems/notes.tsv",
           "bytes": 76263,
           "sha256": "56bd48b277a9f03ddc811161537c7c4feeb41183db07f3d925facce03a986130",
@@ -247,18 +235,6 @@
           "bytes": 8108,
           "sha256": "b4c6c5432a1391102ccef3397e76d2f0a845963d88087ea027c013e6cddc1eae",
           "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/locations.tsv"
-        },
-        {
-          "arquivo": "02-folio/datasets/cornell/logins.tsv",
-          "bytes": 205,
-          "sha256": "2e467489506a153b274a7859206c4468be4bb6055d19a70c6fee90666bd6ce89",
-          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/logins.tsv"
-        },
-        {
-          "arquivo": "02-folio/datasets/cornell/names.tsv",
-          "bytes": 99427,
-          "sha256": "2021cf307270e75d3670a4d82ee236486bc7c85e07ac8b1082bf6e4113942e79",
-          "url": "https://raw.githubusercontent.com/folio-org/inventory-sample-data/master/datasets/cornell/names.tsv"
         },
         {
           "arquivo": "02-folio/datasets/cornell/notes.tsv",
